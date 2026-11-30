@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convidados no site do casamento</title>
+<style>
+  :root {
+    color-scheme: light;
+    --fundo: #f6f5f2;
+    --cartao: #ffffff;
+    --texto: #191919;
+    --texto-2: #5f5f5f;
+    --linha: #e4e2dc;
+    --serie-1: #257de0;
+    --serie-2: #f47230;
+    --apagado: #c9c6be;
+    --destaque: #fff4d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --fundo: #121212;
+      --cartao: #1c1c1c;
+      --texto: #efefef;
+      --texto-2: #a3a3a3;
+      --linha: #2e2e2e;
+      --serie-1: #338ced;
+      --serie-2: #e76624;
+      --apagado: #4a4a4a;
+      --destaque: #2b2616;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --fundo: #121212;
+    --cartao: #1c1c1c;
+    --texto: #efefef;
+    --texto-2: #a3a3a3;
+    --linha: #2e2e2e;
+    --serie-1: #338ced;
+    --serie-2: #e76624;
+    --apagado: #4a4a4a;
+    --destaque: #2b2616;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.3rem; margin: 48px 0 8px; }
+  h3 { font-size: 1rem; margin: 24px 0 4px; }
+  p, li { color: var(--texto); }
+  .sub { color: var(--texto-2); margin: 0 0 24px; }
+  .nota { color: var(--texto-2); font-size: 0.9rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0; }
+  .tile { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; }
+  .tile b { display: block; font-size: 1.8rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--texto-2); font-size: 0.88rem; }
+  .cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 16px; margin: 16px 0; }
+  .achado { background: var(--destaque); border-radius: 10px; padding: 12px 16px; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .tabela-larga { overflow-x: auto; }
+
+  /* Barras horizontais */
+  .hb { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 6px 12px; align-items: center; }
+  .hb .rot { font-size: 0.9rem; color: var(--texto); }
+  .hb .trilho { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+  .hb .barra { height: 14px; background: var(--serie-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .hb .valor { font-size: 0.85rem; color: var(--texto-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Colunas */
+  .col { position: relative; height: 180px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--linha); }
+  .col .c { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; gap: 2px; }
+  .col .c i { display: block; background: var(--serie-1); border-radius: 4px 4px 0 0; min-height: 0; }
+  .col .c i.s2 { background: var(--serie-2); }
+  .eixo { display: flex; gap: 2px; font-size: 0.72rem; color: var(--texto-2); margin-top: 4px; }
+  .eixo span { flex: 1; text-align: center; overflow: hidden; white-space: nowrap; }
+  .duas { display: flex; flex-direction: column; gap: 4px; }
+  .legenda { display: flex; gap: 16px; font-size: 0.85rem; color: var(--texto-2); margin: 8px 0; flex-wrap: wrap; }
+  .legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  [data-dica] { cursor: default; }
+  #dica {
+    position: fixed; pointer-events: none; z-index: 10; display: none;
+    background: var(--texto); color: var(--fundo); font-size: 0.82rem; padding: 6px 9px; border-radius: 6px;
+    max-width: 240px; line-height: 1.35;
+  }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--texto-2); font-size: 0.85rem; }
+  .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .grade2 { grid-template-columns: 1fr; } h1 { font-size: 1.55rem; } }
+  .tema { position: fixed; top: 12px; right: 12px; background: var(--cartao); color: var(--texto); border: 1px solid var(--linha);
+          border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; }
+  footer { margin-top: 56px; color: var(--texto-2); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<button class="tema" id="tema" type="button">claro / escuro</button>
+<div id="dica"></div>
+<main>
+  <h1>O que o site do casamento sabe de quem entra nele</h1>
+  <p class="sub">Uma análise dos convidados no site de casamento que eu fiz para um casal de amigos. Dados de <span id="periodo"></span>, gerados em <span id="gerado"></span>.</p>
+
+  <p>Eu tenho mania de pensar no que eu entrego só de abrir um site. Aí lembrei que eu mesmo construí um site que guarda tudo o que o visitante faz: o do casamento, com a confirmação de presença e a lista de presentes. Ele grava cada página, cada clique e cada etapa numa planilha. Então resolvi olhar do outro lado do balcão: <b>o que dá pra saber das pessoas com o que um site pequeno, sem Google Analytics, já coleta?</b></p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2>O que o site grava</h2>
+  <p>Fui eu que escrevi o rastreador (<code>eventos.js</code>), então sei exatamente o que vai pra planilha:</p>
+  <div class="cartao tabela-larga">
+    <table>
+      <thead><tr><th>Grava</th><th>Como</th></tr></thead>
+      <tbody>
+        <tr><td>Um código de visitante</td><td>Guardado no navegador para sempre. É o que reconhece o mesmo celular quando ele volta, igual a um cookie.</td></tr>
+        <tr><td>Um código de visita (sessão)</td><td>Vale até fechar a aba.</td></tr>
+        <tr><td>Cada página vista e cada clique</td><td>Com o texto do botão e, nos links, para onde ele leva.</td></tr>
+        <tr><td>As etapas da confirmação e do presente</td><td>Abriu o convite, concluiu, abriu um presente, copiou o Pix, registrou.</td></tr>
+        <tr><td>O tempo entre uma ação e a seguinte</td><td>Em milissegundos, mesmo trocando de página.</td></tr>
+        <tr><td>De onde a pessoa veio</td><td>O site anterior (quando o navegador conta).</td></tr>
+        <tr><td>Aparelho, navegador e tamanho da tela</td><td>"iPhone · Safari", "390x669".</td></tr>
+        <tr><td><b>O convite</b></td><td>Cada convidado recebe um link pessoal. Quando ele abre, o código do convite entra nos eventos, e o visitante anônimo passa a ter nome.</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Não grava: IP (o Apps Script nem entrega), localização, impressão digital do navegador (placa de vídeo, fontes), o que a pessoa digita antes de enviar. E não tem nenhuma ferramenta de terceiros: os dados ficam só na planilha.</p>
+  </div>
+
+  <h2>Primeiro, separar os convidados da equipe</h2>
+  <p id="limpeza-texto"></p>
+  <div class="cartao">
+    <div class="hb" id="g-limpeza"></div>
+    <details><summary>Ver como tabela</summary><div id="t-limpeza"></div></details>
+  </div>
+  <p class="nota">As regras: tudo do meu PC (Linux), todo aparelho que apareceu antes de 05/11 (a primeira confirmação de um convidado), quem veio da planilha ou do ambiente de teste e as "rajadas": 3 ou mais visitantes novos no mesmo aparelho no mesmo minuto, cada um abrindo um convite diferente. Ninguém abre o convite de 3 famílias em 1 minuto; isso é alguém conferindo os links numa janela anônima.</p>
+
+  <h2>Os convites: quem abriu e quem respondeu</h2>
+  <p id="convites-texto"></p>
+  <div class="cartao">
+    <div class="hb" id="g-convites"></div>
+    <details><summary>Ver como tabela</summary><div id="t-convites"></div></details>
+  </div>
+
+  <h3>Quanto tempo do link até a resposta</h3>
+  <p id="espera-texto"></p>
+  <div class="cartao">
+    <div class="hb" id="g-espera"></div>
+    <details><summary>Ver como tabela</summary><div id="t-espera"></div></details>
+  </div>
+
+  <h2>O caminho dentro do site</h2>
+  <p>Contando por visita: de quem abriu cada tela, quantos chegaram na etapa seguinte.</p>
+  <div class="grade2">
+    <div class="cartao"><h3 style="margin-top:0">Confirmação de presença</h3><div class="hb" id="g-rsvp"></div>
+      <details><summary>Ver como tabela</summary><div id="t-rsvp"></div></details></div>
+    <div class="cartao"><h3 style="margin-top:0">Lista de presentes</h3><div class="hb" id="g-presente"></div>
+      <details><summary>Ver como tabela</summary><div id="t-presente"></div></details></div>
+  </div>
+  <p id="caminho-texto"></p>
+
+  <h2>Quando as pessoas entram</h2>
+  <div class="cartao">
+    <h3 style="margin-top:0">Por dia</h3>
+    <div class="legenda"><span><i style="background:var(--serie-1)"></i>visitas</span><span><i style="background:var(--serie-2)"></i>convites respondidos</span></div>
+    <div id="g-dias"></div>
+    <details><summary>Ver como tabela</summary><div id="t-dias"></div></details>
+  </div>
+  <div class="grade2">
+    <div class="cartao"><h3 style="margin-top:0">Hora em que a visita começou</h3><div id="g-horas"></div>
+      <details><summary>Ver como tabela</summary><div id="t-horas"></div></details></div>
+    <div class="cartao"><h3 style="margin-top:0">Dia da semana</h3><div id="g-semana"></div>
+      <details><summary>Ver como tabela</summary><div id="t-semana"></div></details></div>
+  </div>
+  <p id="quando-texto"></p>
+
+  <h2>De onde e com o quê</h2>
+  <div class="grade2">
+    <div class="cartao"><h3 style="margin-top:0">De onde veio a visita</h3><div class="hb" id="g-origens"></div>
+      <details><summary>Ver como tabela</summary><div id="t-origens"></div></details></div>
+    <div class="cartao"><h3 style="margin-top:0">Aparelho e navegador (visitantes)</h3><div class="hb" id="g-aparelhos"></div>
+      <details><summary>Ver como tabela</summary><div id="t-aparelhos"></div></details></div>
+  </div>
+  <p id="onde-texto"></p>
+
+  <h2>O que as pessoas clicam</h2>
+  <div class="cartao">
+    <div class="hb" id="g-cliques"></div>
+    <details><summary>Ver como tabela</summary><div id="t-cliques"></div></details>
+  </div>
+  <p id="cliques-texto"></p>
+
+  <h2>Reconhecer quem volta</h2>
+  <p id="volta-texto"></p>
+  <div class="grade2">
+    <div class="cartao"><h3 style="margin-top:0">Visitas por visitante</h3><div class="hb" id="g-sessoes"></div>
+      <details><summary>Ver como tabela</summary><div id="t-sessoes"></div></details></div>
+    <div class="cartao"><h3 style="margin-top:0">Aparelhos diferentes por convite</h3><div class="hb" id="g-aparelhos-convite"></div>
+      <details><summary>Ver como tabela</summary><div id="t-aparelhos-convite"></div></details></div>
+  </div>
+  <div class="achado" id="achado-nome"></div>
+
+  <h2>O que eu concluí</h2>
+  <ul id="conclusoes"></ul>
+
+  <h2>O que eu mudaria no site</h2>
+  <ul id="mudancas"></ul>
+
+  <h2>Cuidados</h2>
+  <ul>
+    <li><b>Visitante não é pessoa.</b> O código fica no navegador: a mesma pessoa no celular e no computador conta duas vezes, e quem limpa os dados do navegador vira um visitante novo.</li>
+    <li><b>Navegador de dentro do app</b> (WhatsApp, Instagram) às vezes não guarda nada entre uma visita e outra, o que também infla o número de visitantes.</li>
+    <li><b>A separação da equipe é por regra</b>, não por certeza. Se um dos noivos trocou de celular depois de 05/11, ele entrou como convidado.</li>
+    <li><b>"Sem origem"</b> é o navegador não contando de onde veio. Os convites foram mandados por WhatsApp, então é quase certo que a maior parte veio de lá, mas o dado não diz.</li>
+    <li><b>Privacidade:</b> a planilha tem nome, WhatsApp, e-mail e recado dos convidados. Ela fica fora do git, e esta página só mostra números somados. Botões cujo texto tem nome de alguém (o convite mostra o nome da família) foram tirados da lista de cliques.</li>
+  </ul>
+
+  <footer>Feito por mim com Python (biblioteca padrão) e HTML. O script <code>analise.py</code> lê a planilha baixada e gera o <code>numeros.js</code> que esta página desenha.</footer>
+</main>
+
+<script src="numeros.js"></script>
+<script>
+(function () {
+  const D = window.DADOS;
+  const $ = (id) => document.getElementById(id);
+  const nf = (x, casas = 0) => Number(x).toLocaleString("pt-BR", { maximumFractionDigits: casas });
+  const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // Tema
+  try { const t = localStorage.getItem("convidados:tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  $("tema").addEventListener("click", () => {
+    const escuro = getComputedStyle(document.documentElement).colorScheme === "dark";
+    const novo = escuro ? "light" : "dark";
+    document.documentElement.dataset.theme = novo;
+    try { localStorage.setItem("convidados:tema", novo); } catch (e) {}
+  });
+
+  // Dica ao passar o mouse
+  const dica = $("dica");
+  document.addEventListener("pointermove", (e) => {
+    const alvo = e.target.closest("[data-dica]");
+    if (!alvo) { dica.style.display = "none"; return; }
+    dica.textContent = alvo.dataset.dica;
+    dica.style.display = "block";
+    const x = Math.min(e.clientX + 12, window.innerWidth - dica.offsetWidth - 8);
+    dica.style.left = x + "px";
+    dica.style.top = (e.clientY + 14) + "px";
+  });
+
+  function tabela(id, linhas, colunas) {
+    const cab = colunas.map((c) => `<th class="${c.n ? "n" : ""}">${esc(c.titulo)}</th>`).join("");
+    const corpo = linhas.map((l) => "<tr>" + colunas.map((c) => `<td class="${c.n ? "n" : ""}">${esc(c.n ? nf(l[c.k]) : l[c.k])}</td>`).join("") + "</tr>").join("");
+    $(id).innerHTML = `<table><thead><tr>${cab}</tr></thead><tbody>${corpo}</tbody></table>`;
+  }
+
+  // Barras horizontais: uma série, rótulo à esquerda, valor na ponta
+  function hb(id, linhas, rot, val, unidade, extra) {
+    const max = Math.max(...linhas.map((l) => l[val]), 1);
+    $(id).innerHTML = linhas.map((l) => {
+      const texto = nf(l[val]) + (extra ? extra(l) : "");
+      return `<div class="rot">${esc(l[rot])}</div>` +
+        `<div class="trilho" data-dica="${esc(l[rot])}: ${esc(nf(l[val]))} ${esc(unidade)}">` +
+        `<div class="barra" style="width:${(78 * l[val]) / max}%"></div><span class="valor">${esc(texto)}</span></div>`;
+    }).join("");
+    tabela(id.replace("g-", "t-"), linhas, [{ k: rot, titulo: "" }, { k: val, titulo: unidade, n: true }]);
+  }
+
+  // Colunas: uma ou duas séries lado a lado, mesma escala
+  function colunas(id, linhas, rot, series, rotulo) {
+    const max = Math.max(...linhas.flatMap((l) => series.map((s) => l[s.k])), 1);
+    const passo = Math.ceil(linhas.length / 12);
+    $(id).innerHTML = `<div class="col">` + linhas.map((l) => {
+      const dica = rotulo(l) + " — " + series.map((s) => `${s.nome}: ${nf(l[s.k])}`).join(", ");
+      return `<div class="c" data-dica="${esc(dica)}" style="flex-direction:row;align-items:flex-end;gap:1px">` +
+        series.map((s, i) => `<i class="${i ? "s2" : ""}" style="flex:1;height:${(100 * l[s.k]) / max}%"></i>`).join("") + `</div>`;
+    }).join("") + `</div><div class="eixo">` +
+      linhas.map((l, i) => `<span>${i % passo === 0 ? esc(l[rot]) : ""}</span>`).join("") + `</div>`;
+    tabela(id.replace("g-", "t-"), linhas, [{ k: rot, titulo: "" }, ...series.map((s) => ({ k: s.k, titulo: s.nome, n: true }))]);
+  }
+
+  const L = D.limpeza, F = D.funil_convites, T = D.tempo_resposta, R = D.reconhecimento, P = D.presentes;
+  $("periodo").textContent = `${L.de} a ${L.ate}`;
+  $("gerado").textContent = D.gerado_em;
+
+  const tiles = [
+    [nf(R.visitantes), "visitantes convidados"],
+    [nf(L.sessoes_convidados), "visitas"],
+    [`${F.responderam_pelo_site} de ${F.convites}`, "convites respondidos pelo site"],
+    [`${nf(T.mediana_min, 1)} min`, "mediana do link até a resposta"],
+    [`${R.pct_com_convite}%`, "dos visitantes ligados a um nome"],
+  ];
+  $("tiles").innerHTML = tiles.map(([b, s]) => `<div class="tile"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+  // Limpeza
+  $("limpeza-texto").innerHTML = `A planilha tinha <b>${nf(L.eventos_total)} eventos</b>, mas só <b>${nf(L.eventos_convidados)} (${pct(L.eventos_convidados, L.eventos_total)}%)</b> eram de convidados. O resto era eu construindo e testando o site desde outubro, e os noivos conferindo. Sem essa limpeza, o "visitante mais ativo" seria o meu PC, com quase mil eventos.`;
+  hb("g-limpeza", [...L.motivos, { motivo: "convidados (o que sobra)", eventos: L.eventos_convidados }], "motivo", "eventos", "eventos");
+
+  // Convites
+  const nuncaAbriram = F.convites - F.abriram_o_link;
+  $("convites-texto").innerHTML = `São <b>${F.convites} convites</b> para <b>${F.pessoas} pessoas</b> (um convite é uma família ou um casal). <b>${F.abriram_o_link}</b> foram abertos por algum convidado e <b>${F.responderam_pelo_site}</b> responderam pelo site: ${F.pessoas_sim} pessoas vão e ${F.pessoas_nao} não vão. Sobram <b>${F.sem_resposta} convites sem resposta</b>: ${F.abriram_e_nao_responderam} abriram o link e não responderam, e ${nuncaAbriram} nunca abriram.`;
+  hb("g-convites", [
+    { etapa: "convites na lista", n: F.convites },
+    { etapa: "abertos por um convidado", n: F.abriram_o_link },
+    { etapa: "responderam pelo site", n: F.responderam_pelo_site },
+    { etapa: "abriram e não responderam", n: F.abriram_e_nao_responderam },
+    { etapa: "nunca abriram", n: nuncaAbriram },
+  ], "etapa", "n", "convites", (l) => ` (${pct(l.n, F.convites)}%)`);
+
+  const rapido = T.faixas[0].convites;
+  const lento = T.faixas[T.faixas.length - 1].convites;
+  $("espera-texto").innerHTML = `Medido do primeiro evento com o código do convite até a primeira resposta gravada. <b>${rapido} de ${T.convites_medidos} convites responderam em até 5 minutos</b>: abriu, respondeu, pronto. Mas <b>${lento} deixaram pra depois</b> e só responderam mais de um dia depois de abrir. Uma vez resolvido, ${T.voltaram_pra_ver_a_resposta} visitantes ainda voltaram para ver a resposta que tinham dado.`;
+  hb("g-espera", T.faixas, "faixa", "convites", "convites");
+
+  // Caminho
+  hb("g-rsvp", D.funil_rsvp, "etapa", "sessoes", "visitas");
+  hb("g-presente", D.funil_presente, "etapa", "sessoes", "visitas");
+  const r0 = D.funil_rsvp[0].sessoes, rN = D.funil_rsvp[D.funil_rsvp.length - 1].sessoes;
+  const p0 = D.funil_presente[0].sessoes, p1 = D.funil_presente[1].sessoes;
+  $("caminho-texto").innerHTML = `Na confirmação, ${pct(rN, r0)}% das visitas terminam com a resposta. Parece pouco, mas muita visita é a pessoa voltando depois de já ter respondido. Quem conclui leva uma mediana de <b>${nf(D.duracao_mediana_s)} segundos</b> do começo da visita até o "confirmar", e ${D.deixou.deixou_whatsapp}% deixam o WhatsApp, ${D.deixou.deixou_email}% o e-mail e ${D.deixou.deixou_recado}% um recado para os noivos. Os presentes são o contrário: <b>${p0} visitas viram a lista, mas só ${p1} abriram algum presente</b> (${pct(p1, p0)}%). Na planilha estão ${P.registrados} presentes, R$ ${nf(P.valor_total)} no total, ${P.pix_conferidos} já conferidos no extrato.` +
+    (D.funil_presente[D.funil_presente.length - 1].sessoes > P.registrados ? " A diferença entre as visitas que registraram e a planilha é presente cancelado ou apagado depois." : "");
+
+  // Quando
+  colunas("g-dias", D.por_dia, "dia", [{ k: "sessoes", nome: "visitas" }, { k: "respostas", nome: "convites respondidos" }], (l) => l.dia);
+  colunas("g-horas", D.por_hora.map((h) => ({ ...h, rot: h.hora + "h" })), "rot", [{ k: "sessoes", nome: "visitas" }], (l) => l.rot);
+  colunas("g-semana", D.por_semana, "dia", [{ k: "sessoes", nome: "visitas" }], (l) => l.dia);
+  const semana = [...D.por_semana].sort((a, b) => b.sessoes - a.sessoes);
+  const manha = D.por_hora.filter((h) => h.hora >= 9 && h.hora <= 14).reduce((s, h) => s + h.sessoes, 0);
+  const noite = D.por_hora.filter((h) => h.hora >= 18 && h.hora <= 20).reduce((s, h) => s + h.sessoes, 0);
+  $("quando-texto").innerHTML = `O pico foi <b>${D.pico.dia}, ${D.pico.semana}</b>: ${D.pico.sessoes} visitas, ${D.pico.visitantes_novos} visitantes novos e ${D.pico.respostas} convites respondidos no mesmo dia. Dá pra ver no gráfico os dias em que os links foram mandados. Nas horas, a visita acontece em dois turnos: das 9h às 14h (${manha} visitas) e das 18h às 20h (${noite}), e quase nada de madrugada. Nos dias da semana, ${semana[0].dia} e ${semana[1].dia} lideram, ${semana[semana.length - 1].dia} é o dia mais fraco.`;
+
+  // Onde e com o quê
+  hb("g-origens", D.origens, "origem", "sessoes", "visitas");
+  hb("g-aparelhos", D.aparelhos, "aparelho", "visitantes", "visitantes");
+  const cel = (D.telas.find((t) => t.tela.startsWith("celular")) || { visitantes: 0 }).visitantes;
+  const iph = D.sistemas.find((s) => s.sistema === "iPhone") || { visitantes: 0 };
+  $("onde-texto").innerHTML = `<b>${pct(cel, R.visitantes)}% dos convidados entraram pelo celular</b>, e ${pct(iph.visitantes, R.visitantes)}% por iPhone. O site foi feito pensando no celular primeiro, e esse é o motivo. A maior parte das visitas chega "sem origem": o navegador de dentro do WhatsApp não conta de onde a pessoa veio. As que vêm do Google são, quase sempre, o app do Google ou do Gmail abrindo o link.`;
+
+  // Cliques
+  hb("g-cliques", D.cliques, "botao", "cliques", "cliques");
+  $("cliques-texto").innerHTML = `Os botões mais clicados são os da própria confirmação ("Continuar", "Confirmar", "Vai"). O "Voltar" aparece em seguida, e o banner que convida a ver a lista de presentes depois de confirmar funcionou: ${(D.cliques.find((c) => c.botao.startsWith("Incentivo")) || { cliques: 0 }).cliques} cliques. Já o modo escuro foi trocado por ${D.tema.visitantes} ${D.tema.visitantes === 1 ? "convidado" : "convidados"}` + (D.fotos_ampliadas ? `, e as fotos foram ampliadas ${D.fotos_ampliadas} vezes.` : ", e ninguém ampliou foto.");
+
+  // Voltar
+  hb("g-sessoes", R.sessoes_por_visitante, "sessoes", "visitantes", "visitantes");
+  hb("g-aparelhos-convite", R.aparelhos_por_convite, "aparelhos", "convites", "convites");
+  const variosAparelhos = R.aparelhos_por_convite.filter((a) => a.aparelhos !== "1").reduce((s, a) => s + a.convites, 0);
+  $("volta-texto").innerHTML = `${R.voltaram_outra_vez} dos ${R.visitantes} visitantes voltaram mais de uma vez, e ${R.voltaram_outro_dia} voltaram em outro dia (um deles, em ${R.max_dias_de_um_visitante} dias diferentes). E ${variosAparelhos} convites foram abertos em mais de um aparelho: o link foi repassado dentro da família, ou a pessoa abriu no celular e depois no computador.`;
+  $("achado-nome").innerHTML = `<b>O achado que eu queria ver:</b> ${R.com_convite} dos ${R.visitantes} visitantes (<b>${R.pct_com_convite}%</b>) ficaram ligados a um convite, ou seja, a um nome. E isso vale para trás: dos ${nf(R.eventos_dos_identificados)} eventos dessas pessoas, ${nf(R.eventos_antes_de_se_identificar)} (${pct(R.eventos_antes_de_se_identificar, R.eventos_dos_identificados)}%) aconteceram <i>antes</i> de elas abrirem o link pessoal. Na planilha, esses cliques "anônimos" já têm dono. É o mesmo truque de quando você faz login num site: o histórico de antes ganha o seu nome.`;
+
+  // Conclusões
+  const conclusoes = [
+    `Um site pequeno, sem nenhuma ferramenta de fora, já sabe muito: quando você entrou, de qual aparelho, o que clicou, quanto tempo pensou e, com um link pessoal, quem você é. Para ${R.pct_com_convite}% dos visitantes, eu sei o nome.`,
+    `A parte mais trabalhosa não foi a conta, foi a limpeza: ${pct(L.eventos_equipe, L.eventos_total)}% dos eventos eram meus e dos noivos. Sem separar, todos os números estariam errados.`,
+    `O link pessoal funciona: a mediana entre abrir e responder é de ${nf(T.mediana_min, 1)} minutos, e ${pct(F.responderam_pelo_site, F.convites)}% dos convites responderam pelo site sem ninguém precisar anotar à mão.`,
+    `A lista de presentes é muito vista e pouco aberta: de ${p0} visitas, ${p1} abriram um presente.`,
+    `Os convidados vivem no celular (${pct(cel, R.visitantes)}%), entram pelo WhatsApp e respondem no almoço ou no começo da noite.`,
+  ];
+  $("conclusoes").innerHTML = conclusoes.map((c) => `<li>${c}</li>`).join("");
+
+  const mudancas = [
+    `Lembrar os ${F.sem_resposta} convites sem resposta, começando pelos ${F.abriram_e_nao_responderam} que abriram e não responderam: já viram e esqueceram.`,
+    `Mandar lembretes perto do almoço ou às 18h, que é quando as pessoas abrem.`,
+    `Na lista de presentes, mostrar o valor e uma frase de cada presente já na lista, sem precisar abrir, para ver se mais gente se anima.`,
+    `Se um dia virar site para cliente: avisar na página que o site registra as visitas e que o link pessoal identifica quem abre. Para a LGPD, o código de visitante ligado a um nome é dado pessoal.`,
+  ];
+  $("mudancas").innerHTML = mudancas.map((c) => `<li>${c}</li>`).join("");
+})();
+</script>
+</body>
+</html>
