@@ -1,6 +1,6 @@
 # O Ramon Abatti Abel e a dupla Gre-Nal
 
-**A pergunta (30/11/2026):** o árbitro Ramon Abatti Abel (FIFA, Santa Catarina) apitou o Grêmio na rodada 37, com o time brigando pra não cair. Fiquei com a sensação de que esse cara aparece toda hora nos jogos do Grêmio, do Inter e nos Grenais. Aparece mesmo? E como foram esses jogos, nos resultados e nos cartões?
+**A pergunta (30/11/2026):** o árbitro Ramon Abatti Abel (FIFA, Santa Catarina) apitou Santos 0 x 2 Grêmio em 23/11, com o Grêmio brigando pra não cair. Fiquei com a sensação de que esse cara aparece toda hora nos jogos do Grêmio, do Inter e nos Grenais. Aparece mesmo? E como foram esses jogos, nos resultados e nos cartões?
 
 ## O que eu descobri
 
