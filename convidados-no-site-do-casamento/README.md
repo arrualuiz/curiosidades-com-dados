@@ -4,6 +4,8 @@
 
 **A página com tudo, em gráficos:** [`pagina.html`](pagina.html) (abre direto no navegador). Os números em texto: [`resumo.md`](resumo.md).
 
+**Convite a convite:** [`por-convite.html`](por-convite.html) mostra, para cada convite, os aparelhos, as visitas, a linha do tempo de cada visita (inclusive as de antes de a pessoa abrir o link pessoal) e quem abriu e não respondeu. Ela tem nomes, então só funciona no meu PC: lê o `dados/por-convite.js`, que o script grava junto e que fica fora do git. Aqui no GitHub ela aparece vazia.
+
 ## O que eu descobri
 
 - **Só 31% dos eventos eram de convidados.** Dos 3.429 eventos da planilha, 2.370 eram meus (construindo e testando desde outubro) e dos noivos conferindo. A parte mais trabalhosa foi separar isso.
@@ -41,7 +43,7 @@ Só Python 3, com a biblioteca padrão: o .xlsx é lido com `zipfile` e `xml`.
 A planilha tem nome, WhatsApp, e-mail e recado dos convidados. Por isso:
 
 - a pasta `dados/` fica fora do git;
-- o script só escreve números somados: nenhum nome, código de convite, código de visitante ou texto digitado;
+- o script só escreve números somados nos arquivos do git: nenhum nome, código de convite, código de visitante ou texto digitado. A parte com nomes vai só para `dados/por-convite.js`, e nem lá entra o que a pessoa digitou (busca, recado), o WhatsApp ou o e-mail;
 - botões cujo texto tem o nome de alguém (o botão do convite mostra o nome da família) saem da lista de cliques;
 - não ponho aqui o endereço do site nem o nome do casal.
 

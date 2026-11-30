@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite a convite</title>
+<style>
+  :root {
+    color-scheme: light;
+    --fundo: #f6f5f2; --cartao: #ffffff; --texto: #191919; --texto-2: #5f5f5f; --linha: #e4e2dc;
+    --azul: #257de0; --anonimo: #fff4d6;
+    --ok-fundo: #e3f4e6; --ok-texto: #1d6b2b; --meio-fundo: #fdf0d8; --meio-texto: #8a5a00; --nada-fundo: #fbe4e4; --nada-texto: #a12828;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --fundo: #121212; --cartao: #1c1c1c; --texto: #efefef; --texto-2: #a3a3a3; --linha: #2e2e2e;
+      --azul: #338ced; --anonimo: #2b2616;
+      --ok-fundo: #16301b; --ok-texto: #8fd99c; --meio-fundo: #33280f; --meio-texto: #f0c56b; --nada-fundo: #3a1717; --nada-texto: #f29a9a;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --fundo: #121212; --cartao: #1c1c1c; --texto: #efefef; --texto-2: #a3a3a3; --linha: #2e2e2e;
+    --azul: #338ced; --anonimo: #2b2616;
+    --ok-fundo: #16301b; --ok-texto: #8fd99c; --meio-fundo: #33280f; --meio-texto: #f0c56b; --nada-fundo: #3a1717; --nada-texto: #f29a9a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 6px; }
+  .sub { color: var(--texto-2); margin: 0 0 20px; }
+  .aviso { background: var(--nada-fundo); color: var(--nada-texto); border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; margin-bottom: 16px; }
+  .barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; position: sticky; top: 0; background: var(--fundo); padding: 8px 0; z-index: 2; }
+  .filtro { border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 0.88rem; cursor: pointer; }
+  .filtro[aria-pressed="true"] { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+  input[type=search], select { border: 1px solid var(--linha); background: var(--cartao); color: var(--texto); border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 0.9rem; }
+  input[type=search] { flex: 1; min-width: 160px; }
+  .cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
+  .topo { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .topo h2 { font-size: 1.1rem; margin: 0; }
+  .chip { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+  .ok { background: var(--ok-fundo); color: var(--ok-texto); }
+  .meio { background: var(--meio-fundo); color: var(--meio-texto); }
+  .nada { background: var(--nada-fundo); color: var(--nada-texto); }
+  .pessoas { margin: 6px 0 10px; font-size: 0.9rem; color: var(--texto-2); }
+  .pessoas span { margin-right: 10px; white-space: nowrap; }
+  .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 8px 0; }
+  .numeros div { font-size: 0.8rem; color: var(--texto-2); }
+  .numeros b { display: block; font-size: 1.05rem; color: var(--texto); font-variant-numeric: tabular-nums; }
+  .aparelhos { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .aparelho { border: 1px solid var(--linha); border-radius: 10px; padding: 6px 10px; font-size: 0.85rem; }
+  .aparelho small { color: var(--texto-2); display: block; }
+  .aparelho small.outros { color: var(--meio-texto); }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: var(--azul); font-size: 0.88rem; }
+  ol.tempo { list-style: none; padding: 0; margin: 10px 0 0; border-left: 2px solid var(--linha); }
+  ol.tempo li { position: relative; padding: 6px 0 8px 16px; }
+  ol.tempo li::before { content: ""; position: absolute; left: -6px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--azul); }
+  ol.tempo li.anonima { background: var(--anonimo); border-radius: 0 8px 8px 0; }
+  ol.tempo li.anonima::before { background: var(--texto-2); }
+  .quando { font-weight: 600; font-size: 0.88rem; }
+  .quando small { font-weight: 400; color: var(--texto-2); }
+  .passos { font-size: 0.86rem; color: var(--texto); margin-top: 2px; }
+  .vazio { color: var(--texto-2); text-align: center; padding: 24px; }
+  .tema { position: fixed; top: 12px; right: 12px; background: var(--cartao); color: var(--texto); border: 1px solid var(--linha);
+          border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; z-index: 3; }
+  h3 { font-size: 1.05rem; margin: 36px 0 4px; }
+  .nota { color: var(--texto-2); font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<button class="tema" id="tema" type="button">claro / escuro</button>
+<main>
+  <h1>Convite a convite</h1>
+  <p class="sub" id="sub">O que cada convite fez no site do casamento: aparelhos, visitas e o caminho de cada visita.</p>
+  <div class="aviso">Esta página tem nomes. Os dados (<code>dados/por-convite.js</code>) ficam só no meu PC, fora do git.</div>
+  <div id="conteudo"></div>
+</main>
+<script src="dados/por-convite.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  try { const t = localStorage.getItem("convidados:tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  $("tema").addEventListener("click", () => {
+    const novo = getComputedStyle(document.documentElement).colorScheme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = novo;
+    try { localStorage.setItem("convidados:tema", novo); } catch (e) {}
+  });
+
+  const D = window.CONVITES;
+  if (!D) {
+    $("conteudo").innerHTML = `<div class="cartao vazio">Sem dados aqui, de propósito: eles têm nomes.<br>
+      No meu PC: baixar a planilha em <code>dados/planilha.xlsx</code> e rodar <code>python3 analise.py</code>.</div>`;
+    return;
+  }
+
+  const SIT = {
+    "respondeu": { classe: "ok", ordem: 2 },
+    "abriu e não respondeu": { classe: "meio", ordem: 0 },
+    "nunca abriu": { classe: "nada", ordem: 1 },
+  };
+  const icone = (tela) => (parseInt(String(tela).split("x")[0], 10) <= 600 ? "📱" : "💻");
+  const vai = (v) => (v === "SIM" ? "✅" : v === "NÃO" ? "❌" : "⏳");
+  const espera = (m) => m == null ? "—" : m < 1 ? "menos de 1 min" : m < 60 ? `${Math.round(m)} min` : m < 1440 ? `${(m / 60).toFixed(1).replace(".", ",")} h` : `${Math.round(m / 1440)} dia(s)`;
+
+  const contagem = (s) => D.convites.filter((c) => c.situacao === s).length;
+  $("sub").textContent = `${D.convites.length} convites · dados de ${D.gerado_em}. Sem os testes meus e dos noivos.`;
+
+  let filtro = "todos", busca = "", ordem = "situacao";
+  $("conteudo").innerHTML = `
+    <div class="barra">
+      <button class="filtro" data-f="todos" aria-pressed="true">Todos (${D.convites.length})</button>
+      <button class="filtro" data-f="abriu e não respondeu" aria-pressed="false">Abriram e não responderam (${contagem("abriu e não respondeu")})</button>
+      <button class="filtro" data-f="nunca abriu" aria-pressed="false">Nunca abriram (${contagem("nunca abriu")})</button>
+      <button class="filtro" data-f="respondeu" aria-pressed="false">Responderam (${contagem("respondeu")})</button>
+      <input type="search" id="busca" placeholder="Procurar nome…" aria-label="Procurar nome">
+      <select id="ordem" aria-label="Ordem">
+        <option value="situacao">Ordem: situação</option>
+        <option value="visitas">Ordem: mais visitas</option>
+        <option value="ultima">Ordem: visita mais recente</option>
+        <option value="espera">Ordem: demorou mais pra responder</option>
+      </select>
+    </div>
+    <div id="lista"></div>
+    <h3>Visitantes que nunca abriram um link pessoal (${D.sem_nome.length})</h3>
+    <p class="nota">Entraram pelo endereço geral, pela busca sem chegar a um convite, ou de um navegador que não guardou nada entre uma visita e outra. Para o site, eles continuam anônimos.</p>
+    <div id="anonimos"></div>`;
+
+  function linhaDoTempo(visitas) {
+    return `<ol class="tempo">` + visitas.map((v) => `
+      <li class="${v.anonima ? "anonima" : ""}">
+        <div class="quando">${esc(v.inicio)} <small>· ${icone(v.tela)} ${esc(v.aparelho)} · ${v.minutos < 1 ? "menos de 1 min" : esc(String(v.minutos).replace(".", ",")) + " min"} · ${v.cliques} cliques${v.anonima ? " · ainda anônimo" : ""}</small></div>
+        <div class="passos">${v.passos.map(esc).join(" → ") || "só cliques"}</div>
+      </li>`).join("") + `</ol>`;
+  }
+
+  function aparelhos(lista) {
+    return `<div class="aparelhos">` + lista.map((a) => `
+      <div class="aparelho">${icone(a.tela)} ${esc(a.aparelho)}<small>tela ${esc(a.tela)} · ${a.visitas} visita(s) · ${a.de === a.ate ? esc(a.de) : esc(a.de) + " a " + esc(a.ate)}</small>${a.outros_convites && a.outros_convites.length ? `<small class="outros">⚠️ também abriu: ${a.outros_convites.map(esc).join(", ")}</small>` : ""}</div>`).join("") + `</div>`;
+  }
+
+  function desenhar() {
+    const b = busca.toLowerCase();
+    let lista = D.convites.filter((c) => (filtro === "todos" || c.situacao === filtro) &&
+      (!b || c.convite.toLowerCase().includes(b) || c.pessoas.some((p) => p.nome.toLowerCase().includes(b))));
+    const por = {
+      situacao: (x, y) => SIT[x.situacao].ordem - SIT[y.situacao].ordem || y.visitas - x.visitas,
+      visitas: (x, y) => y.visitas - x.visitas,
+      ultima: (x, y) => (y.ultima_ordem || "").localeCompare(x.ultima_ordem || ""),
+      espera: (x, y) => (y.espera_min ?? -1) - (x.espera_min ?? -1),
+    };
+    lista = lista.sort(por[ordem]);
+    $("lista").innerHTML = lista.length ? lista.map((c) => {
+      const anon = c.linha_do_tempo.filter((v) => v.anonima).length;
+      return `<div class="cartao">
+        <div class="topo"><h2>${esc(c.convite)}</h2><span class="chip ${SIT[c.situacao].classe}">${esc(c.situacao)}</span></div>
+        <div class="pessoas">${c.pessoas.map((p) => `<span>${vai(p.vai)} ${esc(p.nome)}</span>`).join("")}</div>
+        ${c.visitas ? `
+        <div class="numeros">
+          <div><b>${c.visitas}</b>visitas</div>
+          <div><b>${c.aparelhos.length}</b>aparelho(s)</div>
+          <div><b>${c.dias}</b>dia(s) diferentes</div>
+          <div><b>${esc(c.primeira)}</b>primeira visita</div>
+          <div><b>${esc(c.ultima)}</b>última visita</div>
+          <div><b>${esc(espera(c.espera_min))}</b>do link até responder</div>
+        </div>
+        ${aparelhos(c.aparelhos)}
+        <details><summary>Linha do tempo (${c.linha_do_tempo.length} visitas${anon ? `, ${anon} antes de se identificar` : ""})</summary>${linhaDoTempo(c.linha_do_tempo)}</details>`
+        : `<p class="nota">Nenhuma visita com o link deste convite.${c.situacao === "respondeu" ? " A resposta foi anotada direto na planilha." : ""}</p>`}
+      </div>`;
+    }).join("") : `<div class="cartao vazio">Nenhum convite com esse filtro.</div>`;
+  }
+
+  $("anonimos").innerHTML = D.sem_nome.map((a, i) => `<div class="cartao">
+      ${aparelhos(a.aparelhos)}
+      <details><summary>Linha do tempo (${a.linha_do_tempo.length} visitas)</summary>${linhaDoTempo(a.linha_do_tempo)}</details>
+    </div>`).join("");
+
+  document.querySelectorAll(".filtro").forEach((bt) => bt.addEventListener("click", () => {
+    filtro = bt.dataset.f;
+    document.querySelectorAll(".filtro").forEach((x) => x.setAttribute("aria-pressed", String(x === bt)));
+    desenhar();
+  }));
+  $("busca").addEventListener("input", (e) => { busca = e.target.value; desenhar(); });
+  $("ordem").addEventListener("change", (e) => { ordem = e.target.value; desenhar(); });
+  desenhar();
+})();
+</script>
+</body>
+</html>

@@ -452,18 +452,146 @@ def escrever_resumo(n):
     (PASTA / "resumo.md").write_text("\n".join(linhas), encoding="utf-8")
 
 
+# ---------- Convite a convite (COM NOMES: só para dados/, nunca para o git) ----------
+
+PAGINAS = {"index": "início", "casamento": "página do casamento", "confirmar-presenca": "confirmação de presença",
+           "lista-de-presentes": "lista de presentes", "presentear": "pagamento do presente"}
+
+
+def passo(e):
+    """O evento em palavras. Fica de fora o que a pessoa digitou (busca, recado) e os cliques soltos."""
+    d, ev = detalhes(e), e["evento"]
+    if ev == "pagina_vista":
+        return f"abriu a {PAGINAS.get(e['pagina'], e['pagina'])}"
+    textos = {
+        "rsvp_link_aberto": "entrou pelo link pessoal",
+        "rsvp_convite_aberto": "o convite apareceu na tela",
+        "rsvp_busca": "procurou o convite pelo nome",
+        "rsvp_marcou_pessoa": "marcou quem vai",
+        "rsvp_resposta_anterior_carregada": "viu a resposta que já tinha dado",
+        "rsvp_erro_ao_salvar": "⚠️ erro ao salvar a resposta (internet)",
+        "presente_ir_pagamento": "foi para o pagamento",
+        "pix_copiado": "copiou o código Pix",
+        "presente_confirmado": "disse que fez o Pix",
+        "presente_fechado": "fechou o presente sem escolher",
+        "tema_trocado": f"trocou para o modo {d.get('tema', '')}",
+        "foto_ampliada": "ampliou uma foto",
+    }
+    if ev == "rsvp_concluido":
+        return f"✅ respondeu: {d.get('vao', 0)} vão, {d.get('nao_vao', 0)} não vão"
+    if ev == "presente_aberto":
+        return f"abriu o presente “{e.get('presente_id') or ''}”"
+    if ev == "presente_registrado":
+        return f"🎁 registrou um presente de R$ {d.get('total', '')}"
+    return textos.get(ev)
+
+
+def por_convite(abas):
+    eventos = sorted((e for e in abas["eventos"] if isinstance(e.get("data_hora"), datetime)),
+                     key=lambda e: e["data_hora"])
+    equipe = separar_equipe(eventos)
+    ev = [e for e in eventos if e["visitante"] not in equipe]
+    por_vis = defaultdict(list)
+    for e in ev:
+        por_vis[e["visitante"]].append(e)
+    convites = defaultdict(list)
+    for c in abas["convites"]:
+        convites[str(c["convite_id"])].append(c)
+    vis_do_convite = defaultdict(set)
+    for e in ev:
+        if str(e.get("convite_id") or "") in convites:
+            vis_do_convite[str(e["convite_id"])].add(e["visitante"])
+    primeiro_convite = {v: next((e["data_hora"] for e in es if e.get("convite_id")), None) for v, es in por_vis.items()}
+    primeira_resposta = {}
+    for c in sorted((c for c in abas["confirmacao"] if isinstance(c.get("data_hora"), datetime)), key=lambda c: c["data_hora"]):
+        primeira_resposta.setdefault(str(c["convite_id"]), c["data_hora"])
+
+    def visitas(visitantes, cid=None):
+        sessoes = defaultdict(list)
+        for v in visitantes:
+            for e in por_vis[v]:
+                sessoes[e["sessao"]].append(e)
+        saida = []
+        for es in sorted(sessoes.values(), key=lambda es: es[0]["data_hora"]):
+            passos = []
+            for e in es:
+                p = passo(e)
+                if p and (not passos or passos[-1] != p):
+                    passos.append(p)
+            # Anônima: a visita acabou antes de este aparelho abrir algum link pessoal pela primeira vez
+            identificou = primeiro_convite.get(es[0]["visitante"])
+            anonima = cid is not None and identificou is not None and identificou > es[-1]["data_hora"]
+            saida.append({
+                "inicio": es[0]["data_hora"].strftime("%d/%m %H:%M"),
+                "minutos": round((es[-1]["data_hora"] - es[0]["data_hora"]).total_seconds() / 60, 1),
+                "aparelho": es[0]["aparelho"], "tela": es[0].get("tela") or "",
+                "cliques": sum(1 for e in es if e["evento"] == "clique"),
+                "anonima": anonima,
+                "passos": passos,
+            })
+        return saida
+
+    nome_do_convite = {cid: str(ps[0].get("convite_nome") or "") for cid, ps in convites.items()}
+    convites_do_vis = defaultdict(set)
+    for cid, vs in vis_do_convite.items():
+        for v in vs:
+            convites_do_vis[v].add(cid)
+
+    def aparelhos(visitantes, cid=None):
+        lista = []
+        for v in visitantes:
+            es = por_vis[v]
+            outros = sorted(nome_do_convite[c] for c in convites_do_vis[v] if c != cid)
+            lista.append({"aparelho": es[0]["aparelho"], "tela": es[0].get("tela") or "", "outros_convites": outros,
+                          "visitas": len({e["sessao"] for e in es}),
+                          "de": es[0]["data_hora"].strftime("%d/%m"), "ate": es[-1]["data_hora"].strftime("%d/%m")})
+        return sorted(lista, key=lambda a: -a["visitas"])
+
+    saida = []
+    for cid, ps in convites.items():
+        vs = vis_do_convite.get(cid, set())
+        todas = sorted((e for v in vs for e in por_vis[v]), key=lambda e: e["data_hora"])
+        respondeu = any(p.get("vai") for p in ps)
+        situacao = "respondeu" if respondeu else "abriu e não respondeu" if vs else "nunca abriu"
+        abriu = next((e["data_hora"] for e in todas if str(e.get("convite_id") or "") == cid), None)
+        resp = primeira_resposta.get(cid)
+        saida.append({
+            "convite": str(ps[0].get("convite_nome") or ""),
+            "pessoas": [{"nome": str(p.get("pessoa") or "(em branco)"), "vai": str(p.get("vai") or "")} for p in ps],
+            "situacao": situacao,
+            "visitas": len({e["sessao"] for e in todas}),
+            "dias": len({e["data_hora"].date() for e in todas}),
+            "primeira": todas[0]["data_hora"].strftime("%d/%m %H:%M") if todas else "",
+            "ultima": todas[-1]["data_hora"].strftime("%d/%m %H:%M") if todas else "",
+            "ultima_ordem": todas[-1]["data_hora"].isoformat() if todas else "",
+            "espera_min": round((resp - abriu).total_seconds() / 60, 1) if resp and abriu and resp >= abriu else None,
+            "respondeu_em": resp.strftime("%d/%m %H:%M") if resp else "",
+            "aparelhos": aparelhos(vs, cid),
+            "linha_do_tempo": visitas(vs, cid),
+        })
+    sem_nome = [v for v in por_vis if not any(e.get("convite_id") for e in por_vis[v])]
+    anonimos = [{"aparelhos": aparelhos([v]), "linha_do_tempo": visitas([v])} for v in
+                sorted(sem_nome, key=lambda v: por_vis[v][0]["data_hora"])]
+    return {"gerado_em": datetime.now().strftime("%d/%m/%Y %H:%M"), "convites": saida, "sem_nome": anonimos}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--planilha", default=str(PASTA / "dados" / "planilha.xlsx"))
     args = p.parse_args()
-    numeros = analisar(ler_xlsx(args.planilha))
+    abas = ler_xlsx(args.planilha)
+    numeros = analisar(abas)
     (PASTA / "numeros.js").write_text(
         "// Gerado por analise.py. Só números somados.\nwindow.DADOS = "
         + json.dumps(numeros, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     escrever_resumo(numeros)
+    # Este tem nomes: vai para dados/, que está no .gitignore, e só a por-convite.html no meu PC lê
+    (PASTA / "dados" / "por-convite.js").write_text(
+        "// COM NOMES. Fica só no meu PC (dados/ está fora do git).\nwindow.CONVITES = "
+        + json.dumps(por_convite(abas), ensure_ascii=False) + ";\n", encoding="utf-8")
     L = numeros["limpeza"]
     print(f"{L['eventos_convidados']} eventos de {L['visitantes_convidados']} convidados "
-          f"({L['eventos_equipe']} da equipe fora). Gravei numeros.js e resumo.md.")
+          f"({L['eventos_equipe']} da equipe fora). Gravei numeros.js, resumo.md e dados/por-convite.js (com nomes).")
 
 
 if __name__ == "__main__":
