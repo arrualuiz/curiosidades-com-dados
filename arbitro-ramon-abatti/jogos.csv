@@ -1,0 +1,255 @@
+ano,data,competicao,funcao,mandante,gols_mandante,gols_visitante,visitante,amarelos_mandante,amarelos_visitante,vermelhos_mandante,vermelhos_visitante,penaltis_mandante,penaltis_visitante,id_mandante,id_visitante,link
+2019,2019-02-13,copa-do-brasil,Arbitro,Bragantino,1,0,Asa,3,4,0,0,0,0,35938,20108,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2019/bragantino-x-asa/812263
+2019,2019-04-10,copa-do-brasil,Quarto Arbitro,Criciúma,0,2,Chapecoense,,,,,,,20019,20086,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2019/criciuma-x-chapecoense/813498
+2019,2019-04-17,copa-do-brasil,Quarto Arbitro,Chapecoense,1,0,Corinthians,,,,,,,20086,20001,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2019/chapecoense-x-corinthians/813569
+2019,2019-05-01,campeonato-brasileiro,Quarto Arbitro,Avaí,1,1,Grêmio,,,,,,,20058,20013,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/avai-x-gremio/812895
+2019,2019-05-04,campeonato-brasileiro,Arbitro,São José,2,0,Luverdense,0,1,0,0,0,0,20319,21725,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-c/2019/sao-jose-x-luverdense/812336
+2019,2019-05-11,campeonato-brasileiro,Arbitro,Luverdense,0,1,Remo,1,3,0,0,0,0,21725,20022,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-c/2019/luverdense-x-remo/812342
+2019,2019-05-19,campeonato-brasileiro,Quarto Arbitro,Chapecoense,1,3,Fortaleza Esporte Clube,,,,,,,20086,20048,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/chapecoense-x-fortaleza-esporte-clube/812925
+2019,2019-05-26,campeonato-brasileiro,Arbitro,Ipec,3,1,Corumbaense,2,4,0,1,0,0,37541,35020,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2019/ipec-x-corumbaense/813703
+2019,2019-06-03,campeonato-brasileiro,Quarto Arbitro,Brusque,5,0,Foz do Iguaçu,,,,,,,20233,21863,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2019/brusque-x-foz-do-iguacu/813748
+2019,2019-06-09,campeonato-brasileiro,Arbitro,Anapolina,1,2,União,1,3,0,0,0,0,20088,20287,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2019/anapolina-x-uniao/813773
+2019,2019-06-13,campeonato-brasileiro,Quarto Arbitro,Chapecoense,1,1,Fluminense,,,,,,,20086,20014,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/chapecoense-x-fluminense/812965
+2019,2019-07-14,campeonato-brasileiro,Quarto Arbitro,Caxias,1,0,Manaus,,,,,,,20062,52844,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2019/caxias-x-manaus/814194
+2019,2019-07-20,campeonato-brasileiro,Arbitro,Botafogo,1,1,Abc F. C.,4,4,0,0,0,0,20063,20042,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-c/2019/botafogo-x-abc-f-c/812440
+2019,2019-07-25,campeonato-brasileiro,Quarto Arbitro,Avaí,2,2,Esporte Clube Bahia,,,,,,,20058,20006,/futebol-brasileiro/jogos/campeonato-brasileiro/aspirantes/2019/avai-x-esporte-clube-bahia/814270
+2019,2019-08-04,campeonato-brasileiro,Quarto Arbitro,Avaí,0,2,Botafogo de Futebol E Regatas,,,,,,,20058,20004,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/avai-x-botafogo-de-futebol-e-regatas/813005
+2019,2019-08-14,copa-do-brasil,Quarto Arbitro,Tubarão,4,0,Carajás,,,,,,,54375,35947,/futebol-brasileiro/jogos/copa-do-brasil/sub-17/2019/tubarao-x-carajas/814350
+2019,2019-08-20,campeonato-brasileiro,Arbitro,Brasil,2,1,São Bento,1,2,0,1,1,0,20090,20110,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2019/brasil-x-sao-bento/812664
+2019,2019-08-24,campeonato-brasileiro,Quarto Arbitro,Figueirense,2,2,CRB,,,,,,,53853,20032,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2019/figueirense-x-crb/812673
+2019,2019-09-14,campeonato-brasileiro,Quarto Arbitro,Chapecoense,1,2,Vasco da Gama,,,,,,,20086,20012,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/chapecoense-x-vasco-da-gama/813065
+2019,2019-09-16,campeonato-brasileiro,Arbitro,Operário,2,1,Ponte Preta,3,4,1,0,0,0,20106,20037,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2019/operario-x-ponte-preta/812722
+2019,2019-09-22,campeonato-brasileiro,Quarto Arbitro,Náutico,2,1,Juventude,,,,,,,20023,20027,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-c/2019/nautico-x-juventude/814476
+2019,2019-09-29,campeonato-brasileiro,AVAR1,Internacional,1,1,Palmeiras,,,,,,,20011,20002,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/internacional-x-palmeiras/813088
+2019,2019-10-06,campeonato-brasileiro,AVAR1,Botafogo de Futebol E Regatas,0,1,Fluminense,,,,,,,20004,20014,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/botafogo-de-futebol-e-regatas-x-fluminense/813104
+2019,2019-10-08,campeonato-brasileiro,Arbitro,Atlético,1,1,Cuiabá,4,2,0,0,0,1,20093,20800,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2019/atletico-x-cuiaba/812760
+2019,2019-10-10,campeonato-brasileiro,Quarto Arbitro,Avaí,0,0,Vasco da Gama,,,,,,,20058,20012,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/avai-x-vasco-da-gama/813115
+2019,2019-10-27,campeonato-brasileiro,AVAR1,Grêmio,3,0,Botafogo de Futebol E Regatas,,,,,,,20013,20004,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/gremio-x-botafogo-de-futebol-e-regatas/813148
+2019,2019-11-02,campeonato-brasileiro,Quarto Arbitro,Criciúma,1,1,São Bento,,,,,,,20019,20110,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2019/criciuma-x-sao-bento/812814
+2019,2019-11-05,campeonato-brasileiro,Arbitro,America,0,2,Parana,2,2,0,0,0,0,20047,20015,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2019/america-x-parana/812825
+2019,2019-11-12,campeonato-brasileiro,Arbitro,Operário,0,2,Red Bull Bragantino,2,4,0,0,0,0,20106,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2019/operario-x-red-bull-bragantino/812843
+2019,2019-11-24,campeonato-brasileiro,AVAR1,Ceará,1,1,São Paulo,,,,,,,20031,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/ceara-x-sao-paulo/813210
+2019,2019-11-27,campeonato-brasileiro,Quarto Arbitro,Chapecoense,0,1,Botafogo de Futebol E Regatas,,,,,,,20086,20004,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/chapecoense-x-botafogo-de-futebol-e-regatas/813225
+2019,2019-12-04,campeonato-brasileiro,AVAR1,São Paulo,2,1,Internacional,,,,,,,20005,20011,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2019/sao-paulo-x-internacional/813242
+2020,2020-02-05,copa-do-brasil,Arbitro,Independente,2,3,CRB,1,2,2,0,1,0,21762,20032,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2020/independente-x-crb/814704
+2020,2020-02-27,copa-do-brasil,Arbitro,Ponte Preta,0,0,Vila Nova,2,2,0,0,0,0,20037,20079,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2020/ponte-preta-x-vila-nova/814951
+2020,2020-03-11,campeonato-brasileiro,Quarto Arbitro,Chapecoense,1,1,America,,,,,,,20086,20047,/futebol-brasileiro/jogos/campeonato-brasileiro/sub-17/2020/chapecoense-x-america/814851
+2020,2020-08-08,campeonato-brasileiro,AVAR1,Fortaleza Esporte Clube,0,2,Athletico Paranaense,,,,,,,20048,20052,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/fortaleza-esporte-clube-x-athletico-paranaense/815080
+2020,2020-08-17,campeonato-brasileiro,Arbitro,Juventude,0,0,America,2,2,0,0,0,0,20027,20047,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2020/juventude-x-america/815489
+2020,2020-08-23,campeonato-brasileiro,AVAR1,Sport Recife,0,1,São Paulo,,,,,,,20010,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/sport-recife-x-sao-paulo/815118
+2020,2020-08-28,campeonato-brasileiro,Arbitro,Guarani,1,2,Náutico,3,4,0,0,0,0,20024,20023,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2020/guarani-x-nautico/815506
+2020,2020-09-02,campeonato-brasileiro,AVAR1,Santos FC,2,2,Vasco da Gama,,,,,,,20008,20012,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/santos-fc-x-vasco-da-gama/815135
+2020,2020-09-06,campeonato-brasileiro,Arbitro,Chapecoense,1,0,Avaí,5,2,0,0,0,0,20086,20058,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2020/chapecoense-x-avai/815532
+2020,2020-09-09,campeonato-brasileiro,AVAR1,Athletico Paranaense,1,1,Botafogo de Futebol E Regatas,,,,,,,20052,20004,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/athletico-paranaense-x-botafogo-de-futebol-e-regatas/815159
+2020,2020-09-13,campeonato-brasileiro,Arbitro,Atlético Mineiro,2,1,Red Bull Bragantino,1,3,0,0,0,0,20003,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/atletico-mineiro-x-red-bull-bragantino/815166
+2020,2020-09-20,campeonato-brasileiro,AVAR1,Grêmio,1,1,Palmeiras,,,,,,,20013,20002,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/gremio-x-palmeiras/815177
+2020,2020-09-27,campeonato-brasileiro,Arbitro,Ceará,2,2,Goiás,3,4,0,0,0,0,20031,20028,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/ceara-x-goias/815190
+2020,2020-10-07,campeonato-brasileiro,Arbitro,Grêmio,2,1,Coritiba,2,2,0,0,0,0,20013,20025,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/gremio-x-coritiba/815207
+2020,2020-10-11,campeonato-brasileiro,AVAR1,Fluminense,1,0,Esporte Clube Bahia,,,,,,,20014,20006,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/fluminense-x-esporte-clube-bahia/815212
+2020,2020-10-24,campeonato-brasileiro,Arbitro,Red Bull Bragantino,2,0,Goiás,0,3,0,0,0,0,20007,20028,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/red-bull-bragantino-x-goias/815245
+2020,2020-11-01,campeonato-brasileiro,AVAR1,Flamengo,1,4,São Paulo,,,,,,,20016,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/flamengo-x-sao-paulo/815252
+2020,2020-11-03,copa-do-brasil,AVAR1,Cuiabá,0,0,Botafogo de Futebol E Regatas,,,,,,,20800,20004,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2020/cuiaba-x-botafogo-de-futebol-e-regatas/816770
+2020,2020-11-07,campeonato-brasileiro,Arbitro,Athletico Paranaense,2,1,Fortaleza Esporte Clube,3,2,0,0,0,0,20052,20048,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/athletico-paranaense-x-fortaleza-esporte-clube/815269
+2020,2020-11-28,campeonato-brasileiro,Arbitro,Atlético,0,0,Internacional,1,3,0,1,0,0,20093,20011,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/atletico-x-internacional/815301
+2020,2020-12-05,campeonato-brasileiro,Arbitro,Fluminense,3,1,Athletico Paranaense,4,3,0,1,0,0,20014,20052,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/fluminense-x-athletico-paranaense/815302
+2020,2020-12-22,campeonato-brasileiro,Arbitro,Ponte Preta,2,1,Cruzeiro Esporte Clube,1,3,0,0,0,0,20037,20021,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2020/ponte-preta-x-cruzeiro-esporte-clube/815756
+2020,2020-12-30,copa-do-brasil,AVAR1,São Paulo,0,0,Grêmio,,,,,,,20005,20013,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2020/sao-paulo-x-gremio/816928
+2020,2021-01-06,campeonato-brasileiro,Arbitro,Grêmio,2,1,Esporte Clube Bahia,2,4,0,0,0,0,20013,20006,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/gremio-x-esporte-clube-bahia/815348
+2020,2021-01-20,campeonato-brasileiro,Arbitro,Botafogo de Futebol E Regatas,1,3,Atlético,2,3,0,0,0,0,20004,20093,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/botafogo-de-futebol-e-regatas-x-atletico/815374
+2020,2021-01-30,campeonato-brasileiro,Arbitro,Remo,2,3,Vila Nova,2,3,0,0,0,0,20022,20079,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-c/2020/remo-x-vila-nova/817221
+2020,2021-02-03,campeonato-brasileiro,AVAR1,Esporte Clube Bahia,0,1,Fluminense,,,,,,,20006,20014,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/esporte-clube-bahia-x-fluminense/815409
+2020,2021-02-17,campeonato-brasileiro,Arbitro,Coritiba,1,0,Palmeiras,2,3,0,1,0,0,20025,20002,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/coritiba-x-palmeiras/815420
+2020,2021-02-22,campeonato-brasileiro,AVAR1,Botafogo de Futebol E Regatas,1,0,São Paulo,,,,,,,20004,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/botafogo-de-futebol-e-regatas-x-sao-paulo/815434
+2020,2021-02-25,campeonato-brasileiro,Arbitro,Red Bull Bragantino,1,0,Grêmio,4,0,0,0,0,0,20007,20013,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2020/red-bull-bragantino-x-gremio/815446
+2021,2021-03-10,copa-do-brasil,Arbitro,Juazeirense,3,2,Sport Recife,5,2,0,0,0,1,35212,20010,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2021/juazeirense-x-sport-recife/817748
+2021,2021-06-03,copa-do-brasil,Arbitro,CRB,0,1,Palmeiras,0,2,0,0,0,0,20032,20002,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2021/crb-x-palmeiras/819428
+2021,2021-06-05,copa-do-brasil,Quarto Arbitro,Avaí,1,0,Botafogo de Futebol E Regatas,,,,,,,20058,20004,/futebol-brasileiro/jogos/copa-do-brasil/sub-20/2021/avai-x-botafogo-de-futebol-e-regatas/819644
+2021,2021-06-13,campeonato-brasileiro,Arbitro,Flamengo,2,0,America,0,0,0,0,0,0,20016,20047,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/flamengo-x-america/817966
+2021,2021-06-19,campeonato-brasileiro,Arbitro,Guarani,1,0,Ponte Preta,4,3,0,0,0,0,20024,20037,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2021/guarani-x-ponte-preta/818369
+2021,2021-06-28,campeonato-brasileiro,Arbitro,Atlético,0,1,Red Bull Bragantino,2,2,0,0,0,0,20093,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/atletico-x-red-bull-bragantino/818015
+2021,2021-07-07,campeonato-brasileiro,Arbitro,Fluminense,0,0,Ceará,3,4,0,0,0,0,20014,20031,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/fluminense-x-ceara/818036
+2021,2021-07-18,campeonato-brasileiro,Arbitro,Vasco da Gama,1,1,Náutico,3,6,0,0,0,0,20012,20023,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2021/vasco-da-gama-x-nautico/818437
+2021,2021-07-26,campeonato-brasileiro,Arbitro,Cuiabá,1,2,Corinthians,2,1,1,0,0,0,20800,20001,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/cuiaba-x-corinthians/818075
+2021,2021-08-05,copa-do-brasil,Arbitro,Abc F. C.,0,1,Flamengo,4,1,0,0,0,0,20042,20016,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2021/abc-f-c-x-flamengo/819983
+2021,2021-08-13,campeonato-brasileiro,Arbitro,Goiás,2,1,Guarani,2,4,0,1,0,0,20028,20024,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2021/goias-x-guarani/818498
+2021,2021-08-20,campeonato-brasileiro,Arbitro,Cruzeiro Esporte Clube,1,0,Confiança,0,2,0,0,1,0,20021,20067,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2021/cruzeiro-esporte-clube-x-confianca/818520
+2021,2021-08-29,campeonato-brasileiro,Arbitro,Red Bull Bragantino,1,1,Atlético Mineiro,3,4,0,0,0,0,20007,20003,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/red-bull-bragantino-x-atletico-mineiro/818123
+2021,2021-09-07,campeonato-brasileiro,Arbitro,Corinthians,1,1,Juventude,3,4,0,0,0,0,20001,20027,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/corinthians-x-juventude/818127
+2021,2021-09-20,campeonato-brasileiro,Arbitro,Cuiabá,2,2,Fluminense,2,3,1,0,1,0,20800,20014,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/cuiaba-x-fluminense/818155
+2021,2021-09-27,campeonato-brasileiro,Arbitro,Vasco da Gama,2,0,Goiás,4,2,0,0,0,0,20012,20028,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2021/vasco-da-gama-x-goias/818587
+2021,2021-10-06,campeonato-brasileiro,Arbitro,Red Bull Bragantino,1,1,Flamengo,2,3,0,0,0,0,20007,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/red-bull-bragantino-x-flamengo/818183
+2021,2021-10-12,campeonato-brasileiro,Arbitro,Esporte Clube Bahia,0,0,Palmeiras,4,2,0,1,0,0,20006,20002,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/esporte-clube-bahia-x-palmeiras/818202
+2021,2021-10-17,campeonato-brasileiro,Arbitro,Ferroviária,0,0,Fc Atlético Cearense,2,2,1,0,0,0,20038,35316,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2021/ferroviaria-x-fc-atletico-cearense/820367
+2021,2021-10-20,copa-do-brasil,Quarto Arbitro,Atlético Mineiro,4,0,Fortaleza Esporte Clube,,,,,,,20003,20048,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2021/atletico-mineiro-x-fortaleza-esporte-clube/820323
+2021,2021-11-06,campeonato-brasileiro,Arbitro,Corinthians,1,0,Fortaleza Esporte Clube,3,4,0,0,0,0,20001,20048,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/corinthians-x-fortaleza-esporte-clube/818237
+2021,2021-11-13,campeonato-brasileiro,Arbitro,Internacional,2,1,Athletico Paranaense,7,3,0,0,0,0,20011,20052,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/internacional-x-athletico-paranaense/818261
+2021,2021-11-20,campeonato-brasileiro,Arbitro,Fortaleza Esporte Clube,1,0,Palmeiras,3,3,0,0,0,0,20048,20002,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/fortaleza-esporte-clube-x-palmeiras/818282
+2021,2021-11-29,campeonato-brasileiro,Arbitro,Atlético,2,1,Esporte Clube Bahia,6,3,0,1,1,0,20093,20006,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/atletico-x-esporte-clube-bahia/818296
+2021,2021-12-06,campeonato-brasileiro,Quarto Arbitro,Cuiabá,1,0,Fortaleza Esporte Clube,,,,,,,20800,20048,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/cuiaba-x-fortaleza-esporte-clube/818316
+2021,2021-12-09,campeonato-brasileiro,Arbitro,Sport Recife,1,1,Athletico Paranaense,1,1,0,0,0,0,20010,20052,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2021/sport-recife-x-athletico-paranaense/818323
+2021,2021-12-19,supercopa-do-brasil,Arbitro,Internacional,1,0,Coritiba,1,3,0,0,0,0,20011,20025,/futebol-brasileiro/jogos/supercopa-do-brasil/sub-20/2021/internacional-x-coritiba/820554
+2022,2022-02-24,copa-do-brasil,Arbitro,Campinense,0,0,São Paulo,2,2,0,0,0,0,20060,20005,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2022/campinense-x-sao-paulo/820661
+2022,2022-03-01,copa-do-brasil,Arbitro,Mirassol,3,2,Grêmio,4,2,1,0,0,0,20385,20013,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2022/mirassol-x-gremio/820633
+2022,2022-04-08,campeonato-brasileiro,Arbitro,Esporte Clube Bahia,2,0,Cruzeiro,1,3,0,1,0,0,20006,59849,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2022/esporte-clube-bahia-x-cruzeiro/820802
+2022,2022-04-16,campeonato-brasileiro,Arbitro,América,4,1,Juventude,3,0,0,1,1,0,59897,20027,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/america-x-juventude/820685
+2022,2022-04-23,campeonato-brasileiro,Arbitro,Ponte Preta,1,0,CRB,5,2,0,0,0,0,20037,20032,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2022/ponte-preta-x-crb/820815
+2022,2022-04-30,campeonato-brasileiro,Arbitro,Ceará,0,1,Red Bull Bragantino,1,6,0,1,0,0,20031,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/ceara-x-red-bull-bragantino/820711
+2022,2022-05-08,campeonato-brasileiro,Arbitro,Fortaleza Esporte Clube,1,1,São Paulo,2,3,0,0,0,0,20048,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/fortaleza-esporte-clube-x-sao-paulo/820721
+2022,2022-05-11,copa-do-brasil,Arbitro,Corinthians,2,0,Portuguesa,2,2,0,0,0,0,20001,20805,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2022/corinthians-x-portuguesa/822712
+2022,2022-05-14,campeonato-brasileiro,Arbitro,Fluminense,2,1,Athletico Paranaense,3,2,0,0,0,0,20014,20052,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/fluminense-x-athletico-paranaense/820726
+2022,2022-05-21,campeonato-brasileiro,Arbitro,Cuiabá,1,1,Internacional,2,8,3,0,0,1,20800,20011,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/cuiaba-x-internacional/820743
+2022,2022-05-28,campeonato-brasileiro,Arbitro,Goiás,1,1,Red Bull Bragantino,3,3,0,1,0,0,20028,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/goias-x-red-bull-bragantino/820752
+2022,2022-06-03,campeonato-brasileiro,Arbitro,Operário,1,2,Cruzeiro,1,4,0,0,0,0,20106,59849,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2022/operario-x-cruzeiro/820890
+2022,2022-06-08,campeonato-brasileiro,Arbitro,Santos FC,1,1,Internacional,2,1,1,0,0,0,20008,20011,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/santos-fc-x-internacional/820769
+2022,2022-06-11,campeonato-brasileiro,Arbitro,Corinthians,2,0,Juventude,1,4,0,0,0,0,20001,20027,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/corinthians-x-juventude/820778
+2022,2022-06-12,campeonato-brasileiro,Arbitro,Prospera,2,2,São Luiz,4,3,0,1,0,0,37947,33061,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2022/prospera-x-sao-luiz/822272
+2022,2022-06-16,campeonato-brasileiro,Arbitro,Palmeiras,4,2,Atlético,3,2,0,1,0,0,20002,20093,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/palmeiras-x-atletico/820788
+2022,2022-06-23,campeonato-brasileiro,Arbitro,Csa,1,1,Grêmio,2,2,0,0,0,0,20045,20013,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2022/csa-x-gremio/821120
+2022,2022-06-25,campeonato-brasileiro,Arbitro,Flamengo,3,0,América,1,2,0,0,0,0,20016,59897,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/flamengo-x-america/821386
+2022,2022-06-29,campeonato-brasileiro,Arbitro,Gremio Novorizontino - Saf,2,0,Vasco da Gama Saf,4,4,0,1,0,0,31514,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2022/gremio-novorizontino-saf-x-vasco-da-gama-saf/821133
+2022,2022-07-04,campeonato-brasileiro,Arbitro,Red Bull Bragantino,0,1,Botafogo,1,4,1,0,0,0,20007,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/red-bull-bragantino-x-botafogo/821397
+2022,2022-07-10,campeonato-brasileiro,Arbitro,Corinthians,1,0,Flamengo,3,4,1,0,0,0,20001,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/corinthians-x-flamengo/821412
+2022,2022-07-16,campeonato-brasileiro,Arbitro,Athletico Paranaense,0,0,Internacional,1,2,0,0,0,0,20052,20011,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/athletico-paranaense-x-internacional/821428
+2022,2022-07-20,campeonato-brasileiro,Arbitro,Santos FC,2,0,Botafogo,2,3,0,0,0,0,20008,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/santos-fc-x-botafogo/821433
+2022,2022-07-24,campeonato-brasileiro,Arbitro,Atlético Mineiro,1,2,Corinthians,2,1,0,0,0,1,20003,20001,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/atletico-mineiro-x-corinthians/821439
+2022,2022-08-06,campeonato-brasileiro,Arbitro,São Paulo,0,2,Flamengo,2,2,0,0,0,0,20005,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/sao-paulo-x-flamengo/821465
+2022,2022-08-14,campeonato-brasileiro,Arbitro,Internacional,3,0,Fluminense,1,2,0,0,0,0,20011,20014,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/internacional-x-fluminense/821479
+2022,2022-08-21,campeonato-brasileiro,Arbitro,Palmeiras,1,1,Flamengo,0,2,0,0,0,0,20002,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/palmeiras-x-flamengo/821487
+2022,2022-08-24,copa-do-brasil,Arbitro,Fluminense,2,2,Corinthians,1,3,0,0,1,0,20014,20001,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2022/fluminense-x-corinthians/823338
+2022,2022-08-28,campeonato-brasileiro,Arbitro,América,1,1,Atlético Mineiro,4,4,0,0,0,0,59897,20003,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/america-x-atletico-mineiro/821494
+2022,2022-09-04,campeonato-brasileiro,Arbitro,Fortaleza Esporte Clube,1,3,Botafogo,1,2,0,0,0,0,20048,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/fortaleza-esporte-clube-x-botafogo/821510
+2022,2022-09-07,campeonato-brasileiro,Arbitro,Ponte Preta,1,0,Sport Recife,3,4,0,0,1,0,20037,20010,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2022/ponte-preta-x-sport-recife/821269
+2022,2022-09-11,campeonato-brasileiro,Arbitro,Goiás,1,1,Flamengo,4,1,0,0,0,0,20028,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/goias-x-flamengo/821521
+2022,2022-09-16,campeonato-brasileiro,Arbitro,Gremio Novorizontino - Saf,2,0,Grêmio,3,3,0,0,0,0,31514,20013,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2022/gremio-novorizontino-saf-x-gremio/821283
+2022,2022-09-25,campeonato-brasileiro,Arbitro,Pouso Alegre,1,0,América,3,1,0,0,0,0,34519,20030,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2022/pouso-alegre-x-america/823425
+2022,2022-09-28,campeonato-brasileiro,Arbitro,Ponte Preta,1,4,Cruzeiro,4,2,0,0,0,0,20037,59849,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2022/ponte-preta-x-cruzeiro/821299
+2022,2022-10-01,campeonato-brasileiro,Arbitro,Internacional,1,0,Santos FC,1,4,0,0,0,0,20011,20008,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/internacional-x-santos-fc/821549
+2022,2022-10-06,campeonato-brasileiro,Arbitro,América,1,2,São Paulo,3,4,0,0,0,0,59897,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/america-x-sao-paulo/821554
+2022,2022-10-09,campeonato-brasileiro,Arbitro,Coritiba,2,1,Red Bull Bragantino,1,3,1,0,0,0,20025,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/coritiba-x-red-bull-bragantino/821573
+2022,2022-10-15,campeonato-brasileiro,Arbitro,Flamengo,1,0,Atlético Mineiro,4,0,0,0,0,0,20016,20003,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/flamengo-x-atletico-mineiro/821575
+2022,2022-10-23,campeonato-brasileiro,Arbitro,Fluminense,2,2,Botafogo,3,2,0,0,1,0,20014,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/fluminense-x-botafogo/821585
+2022,2022-10-26,campeonato-brasileiro,Arbitro,Internacional,2,1,Ceará,1,2,0,0,1,1,20011,20031,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/internacional-x-ceara/821599
+2022,2022-11-02,campeonato-brasileiro,Arbitro,Flamengo,1,2,Corinthians,0,1,0,0,0,0,20016,20001,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/flamengo-x-corinthians/821606
+2022,2022-11-06,campeonato-brasileiro,Arbitro,CRB,1,2,Esporte Clube Bahia,2,3,2,0,0,1,20032,20006,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2022/crb-x-esporte-clube-bahia/821366
+2022,2022-11-09,campeonato-brasileiro,Arbitro,Fortaleza Esporte Clube,6,0,Red Bull Bragantino,1,4,0,0,1,0,20048,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2022/fortaleza-esporte-clube-x-red-bull-bragantino/821631
+2023,2023-02-23,copa-do-brasil,Arbitro,Ceilândia,0,1,Santos FC,3,1,0,0,0,0,20418,20008,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2023/ceilandia-x-santos-fc/823795
+2023,2023-03-14,copa-do-brasil,Arbitro,América,1,0,Santa Cruz,1,1,0,0,0,0,59897,20039,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2023/america-x-santa-cruz/825213
+2023,2023-04-12,copa-do-brasil,Arbitro,Remo,2,0,Corinthians,0,3,0,0,0,0,20022,20001,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2023/remo-x-corinthians/825532
+2023,2023-04-15,campeonato-brasileiro,Arbitro,Botafogo,2,1,São Paulo,3,2,0,0,0,0,60175,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/botafogo-x-sao-paulo/823804
+2023,2023-04-23,campeonato-brasileiro,Arbitro,Internacional,2,1,Flamengo,4,1,0,0,0,0,20011,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/internacional-x-flamengo/823819
+2023,2023-04-26,copa-do-brasil,Arbitro,Tombense,1,1,Palmeiras,1,0,0,0,0,0,34027,20002,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2023/tombense-x-palmeiras/825552
+2023,2023-04-29,campeonato-brasileiro,Arbitro,Atlético Mineiro,2,1,Athletico Paranaense,3,4,0,1,0,0,62194,20052,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/atletico-mineiro-x-athletico-paranaense/823828
+2023,2023-05-08,campeonato-brasileiro,Arbitro,Corinthians,1,1,Fortaleza Esporte Clube,2,2,0,0,0,0,20001,20048,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/corinthians-x-fortaleza-esporte-clube/823836
+2023,2023-05-11,campeonato-brasileiro,Arbitro,Coritiba SAF,1,1,Vasco da Gama Saf,2,1,0,0,0,0,61590,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/coritiba-saf-x-vasco-da-gama-saf/823850
+2023,2023-06-21,campeonato-brasileiro,Arbitro,Fluminense,1,1,Atlético Mineiro,3,5,1,0,0,0,20014,62194,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/fluminense-x-atletico-mineiro/823903
+2023,2023-06-24,campeonato-brasileiro,Arbitro,Cruzeiro,1,0,São Paulo,2,3,0,0,0,0,59849,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/cruzeiro-x-sao-paulo/823918
+2023,2023-07-04,copa-do-brasil,Arbitro,Bahia,1,1,Grêmio,4,1,0,0,0,0,61377,20013,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2023/bahia-x-gremio/825766
+2023,2023-07-08,campeonato-brasileiro,Arbitro,Palmeiras,1,1,Flamengo,2,3,0,0,0,0,20002,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/palmeiras-x-flamengo/823935
+2023,2023-07-15,copa-do-brasil,Arbitro,Corinthians,3,2,América,4,1,0,0,0,0,20001,59897,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2023/corinthians-x-america/825768
+2023,2023-07-23,campeonato-brasileiro,Arbitro,Santos FC,2,2,Botafogo,3,3,0,0,0,0,20008,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/santos-fc-x-botafogo/823956
+2023,2023-07-30,campeonato-brasileiro,Arbitro,São Paulo,0,0,Bahia,0,4,0,0,0,0,20005,61377,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/sao-paulo-x-bahia/823965
+2023,2023-08-05,campeonato-brasileiro,Arbitro,Fluminense,2,1,Palmeiras,6,3,1,1,1,0,20014,20002,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/fluminense-x-palmeiras/823973
+2023,2023-08-13,campeonato-brasileiro,Arbitro,Corinthians,3,1,Coritiba SAF,2,2,0,0,0,0,20001,61590,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/corinthians-x-coritiba-saf/823986
+2023,2023-08-19,campeonato-brasileiro,Arbitro,São Paulo,0,0,Botafogo,4,2,0,0,0,0,20005,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/sao-paulo-x-botafogo/823995
+2023,2023-09-03,campeonato-brasileiro,Arbitro,Bahia,1,1,Vasco da Gama Saf,2,3,0,1,0,1,61377,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/bahia-x-vasco-da-gama-saf/824021
+2023,2023-09-16,campeonato-brasileiro,Arbitro,Atlético Mineiro,1,0,Botafogo,2,1,0,0,0,0,62194,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/atletico-mineiro-x-botafogo/824028
+2023,2023-09-18,campeonato-brasileiro,Arbitro,Bahia,1,2,Santos FC,1,2,0,0,0,0,61377,20008,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/bahia-x-santos-fc/824041
+2023,2023-09-25,campeonato-brasileiro,Arbitro,América,0,1,Vasco da Gama Saf,3,2,2,0,0,0,59897,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/america-x-vasco-da-gama-saf/823952
+2023,2023-09-30,campeonato-brasileiro,Arbitro,Internacional,0,2,Atlético Mineiro,1,1,1,0,0,0,20011,62194,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/internacional-x-atletico-mineiro/824049
+2023,2023-10-07,campeonato-brasileiro,Arbitro,Amazonas Fc,2,0,Botafogo,2,3,0,0,0,0,57591,20063,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-c/2023/amazonas-fc-x-botafogo/826014
+2023,2023-10-13,campeonato-brasileiro,Arbitro,Criciúma,1,2,Chapecoense,0,1,1,0,0,0,20019,20086,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2023/criciuma-x-chapecoense/824496
+2023,2023-10-22,campeonato-brasileiro,Arbitro,Atlético Mineiro,0,1,Cruzeiro,3,3,0,0,0,0,62194,59849,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/atletico-mineiro-x-cruzeiro/824078
+2023,2023-11-02,campeonato-brasileiro,Arbitro,Cuiabá,0,2,Vasco da Gama Saf,2,1,0,0,0,0,20800,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/cuiaba-x-vasco-da-gama-saf/824112
+2023,2023-11-09,campeonato-brasileiro,Arbitro,Botafogo,3,4,Grêmio,0,2,0,0,0,0,60175,20013,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/botafogo-x-gremio/824124
+2023,2023-11-23,campeonato-brasileiro,Arbitro,Fortaleza Esporte Clube,2,2,Botafogo,2,4,0,0,0,0,20048,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/fortaleza-esporte-clube-x-botafogo/824091
+2023,2023-11-27,campeonato-brasileiro,Arbitro,Goiás,0,1,Cruzeiro,4,3,0,0,0,0,20028,59849,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/goias-x-cruzeiro/824147
+2023,2023-11-29,campeonato-brasileiro,Arbitro,Flamengo,0,3,Atlético Mineiro,3,2,0,0,0,0,20016,62194,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/flamengo-x-atletico-mineiro/824153
+2023,2023-12-03,campeonato-brasileiro,Arbitro,Grêmio,1,0,Vasco da Gama Saf,3,1,0,0,0,0,20013,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/gremio-x-vasco-da-gama-saf/824169
+2023,2023-12-06,campeonato-brasileiro,Arbitro,Bahia,4,1,Atlético Mineiro,3,2,1,0,0,0,61377,62194,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2023/bahia-x-atletico-mineiro/824181
+2024,2024-04-20,campeonato-brasileiro,Arbitro,Atlético Mineiro,3,0,Cruzeiro,2,2,0,0,0,0,62194,59849,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/atletico-mineiro-x-cruzeiro/826478
+2024,2024-04-28,campeonato-brasileiro,Arbitro,Corinthians,3,0,Fluminense,4,2,0,0,0,0,20001,20014,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/corinthians-x-fluminense/826492
+2024,2024-05-05,campeonato-brasileiro,Arbitro,Vitória,1,3,São Paulo,3,4,1,0,0,0,20018,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/vitoria-x-sao-paulo/826499
+2024,2024-05-11,campeonato-brasileiro,Arbitro,Flamengo,2,0,Corinthians,1,1,0,0,0,0,20016,20001,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/flamengo-x-corinthians/826510
+2024,2024-05-22,copa-do-brasil,Arbitro,Amazonas Fc,0,1,Flamengo,0,1,0,0,0,0,57591,20016,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2024/amazonas-fc-x-flamengo/828290
+2024,2024-06-01,campeonato-brasileiro,Arbitro,Grêmio,0,2,Red Bull Bragantino,4,2,0,0,0,1,20013,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/gremio-x-red-bull-bragantino/826517
+2024,2024-06-13,campeonato-brasileiro,Arbitro,Palmeiras,2,0,Vasco da Gama Saf,3,2,0,0,0,0,20002,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/palmeiras-x-vasco-da-gama-saf/826532
+2024,2024-06-16,campeonato-brasileiro,Arbitro,Corinthians,2,2,São Paulo,5,7,1,0,0,0,20001,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/corinthians-x-sao-paulo/826542
+2024,2024-06-19,campeonato-brasileiro,Arbitro,Botafogo,1,1,Athletico Paranaense,0,5,0,0,0,0,60175,20052,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/botafogo-x-athletico-paranaense/826551
+2024,2024-06-22,campeonato-brasileiro,Arbitro,Grêmio,0,1,Internacional,3,2,0,0,0,0,20013,20011,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/gremio-x-internacional/826557
+2024,2024-06-29,campeonato-brasileiro,Arbitro,Vasco da Gama Saf,1,1,Botafogo,4,5,0,0,0,0,60646,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/vasco-da-gama-saf-x-botafogo/826581
+2024,2024-07-03,campeonato-brasileiro,Arbitro,Atlético Mineiro,2,4,Flamengo,3,2,1,0,1,0,62194,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/atletico-mineiro-x-flamengo/826588
+2024,2024-07-11,campeonato-brasileiro,Arbitro,Vitória,0,1,Botafogo,2,3,0,0,0,0,20018,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/vitoria-x-botafogo/826609
+2024,2024-07-14,copa-do-brasil,Arbitro,Grêmio,3,1,Operário,3,2,0,0,1,0,20013,20106,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2024/gremio-x-operario/828283
+2024,2024-08-25,campeonato-brasileiro,Arbitro,Bahia,0,0,Botafogo,4,4,0,0,0,0,61377,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/bahia-x-botafogo/826689
+2024,2024-08-29,copa-do-brasil,Arbitro,Vasco da Gama Saf,2,1,Athletico Paranaense,2,5,1,1,0,0,60646,20052,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2024/vasco-da-gama-saf-x-athletico-paranaense/828624
+2024,2024-09-01,campeonato-brasileiro,Arbitro,Corinthians,2,1,Flamengo,7,4,3,1,0,1,20001,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/corinthians-x-flamengo/826702
+2024,2024-09-12,copa-do-brasil,Arbitro,Atlético Mineiro,0,0,São Paulo,5,3,0,0,0,0,62194,20005,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2024/atletico-mineiro-x-sao-paulo/828629
+2024,2024-09-22,campeonato-brasileiro,Arbitro,São Paulo,1,3,Internacional,5,1,0,0,0,0,20005,20011,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/sao-paulo-x-internacional/826723
+2024,2024-09-29,campeonato-brasileiro,Arbitro,Atlético Goianiense Saf,1,0,Fluminense,1,2,0,2,0,0,62261,20014,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/atletico-goianiense-saf-x-fluminense/826735
+2024,2024-10-05,campeonato-brasileiro,Arbitro,Ferroviária,4,2,Ypiranga,2,1,0,0,0,2,20038,20379,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-c/2024/ferroviaria-x-ypiranga/828673
+2024,2024-10-19,copa-do-brasil,Arbitro,Vasco da Gama Saf,1,1,Atlético Mineiro,3,3,0,0,1,0,60646,62194,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2024/vasco-da-gama-saf-x-atletico-mineiro/828777
+2024,2024-10-26,campeonato-brasileiro,Arbitro,Palmeiras,2,2,Fortaleza Esporte Clube,1,6,0,0,2,0,20002,20048,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/palmeiras-x-fortaleza-esporte-clube/826762
+2024,2024-11-17,campeonato-brasileiro,Arbitro,Santos FC,0,2,CRB,0,3,0,0,0,0,20008,20032,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2024/santos-fc-x-crb/827245
+2024,2024-11-23,campeonato-brasileiro,Arbitro,Botafogo,1,1,Vitória,5,4,1,0,0,0,60175,20018,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/botafogo-x-vitoria/826801
+2024,2024-12-01,campeonato-brasileiro,Arbitro,Grêmio,2,1,São Paulo,1,1,0,0,0,0,20013,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/gremio-x-sao-paulo/826807
+2024,2024-12-04,campeonato-brasileiro,Arbitro,Internacional,0,1,Botafogo,6,2,0,0,0,0,20011,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/internacional-x-botafogo/826817
+2024,2024-12-08,campeonato-brasileiro,Arbitro,Palmeiras,0,1,Fluminense,2,5,0,0,0,0,20002,20014,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2024/palmeiras-x-fluminense/826832
+2025,2025-02-02,supercopa-do-brasil,Arbitro,Botafogo,1,3,Flamengo,3,3,0,0,0,1,60175,20016,/futebol-brasileiro/jogos/supercopa-do-brasil/profissional/2025/botafogo-x-flamengo/828879
+2025,2025-03-05,copa-do-brasil,Arbitro,Atlético Mineiro,4,1,Manaus,1,1,0,0,0,0,62194,52844,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2025/atletico-mineiro-x-manaus/829107
+2025,2025-03-30,campeonato-brasileiro,Arbitro,Palmeiras,0,0,Botafogo,3,3,0,0,0,0,20002,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/palmeiras-x-botafogo/828983
+2025,2025-04-06,campeonato-brasileiro,Arbitro,Atlético Mineiro,0,0,São Paulo,1,5,1,2,0,0,62194,20005,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/atletico-mineiro-x-sao-paulo/828996
+2025,2025-04-13,campeonato-brasileiro,Arbitro,Grêmio,0,2,Flamengo,1,2,0,0,0,0,20013,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/gremio-x-flamengo/829007
+2025,2025-04-20,campeonato-brasileiro,Arbitro,Atlético Mineiro,1,0,Botafogo,3,2,0,1,0,0,62194,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/atletico-mineiro-x-botafogo/829072
+2025,2025-04-27,campeonato-brasileiro,Arbitro,Flamengo,4,0,Corinthians,2,1,0,0,1,0,20016,20001,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/flamengo-x-corinthians/829077
+2025,2025-05-11,campeonato-brasileiro,Arbitro,Atlético Mineiro,3,2,Fluminense,3,2,0,0,0,0,62194,20014,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/atletico-mineiro-x-fluminense/829198
+2025,2025-05-18,campeonato-brasileiro,Arbitro,Bahia,2,1,Vitória,4,4,1,1,0,0,61377,20018,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/bahia-x-vitoria/829210
+2025,2025-05-22,copa-do-brasil,Arbitro,CRB,0,0,Santos FC,1,2,0,0,0,0,20032,20008,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2025/crb-x-santos-fc/831012
+2025,2025-05-25,campeonato-brasileiro,Arbitro,Palmeiras,0,2,Flamengo,4,2,0,0,0,1,20002,20016,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/palmeiras-x-flamengo/829215
+2025,2025-07-23,campeonato-brasileiro,Arbitro,Fluminense,1,2,Palmeiras,1,3,0,1,1,0,20014,20002,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/fluminense-x-palmeiras/829283
+2025,2025-07-27,campeonato-brasileiro,Arbitro,Flamengo,1,0,Atlético Mineiro,4,4,0,0,0,0,20016,62194,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/flamengo-x-atletico-mineiro/829294
+2025,2025-07-31,copa-do-brasil,Arbitro,São Paulo,2,1,Athletico Paranaense,3,2,0,1,0,0,20005,20052,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2025/sao-paulo-x-athletico-paranaense/831538
+2025,2025-08-06,copa-do-brasil,Arbitro,Fluminense,1,1,Internacional,4,6,0,0,0,1,20014,20011,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2025/fluminense-x-internacional/831549
+2025,2025-08-17,campeonato-brasileiro,Arbitro,Santos FC,0,6,Vasco da Gama Saf,2,4,0,0,0,1,20008,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/santos-fc-x-vasco-da-gama-saf/829620
+2025,2025-08-27,copa-do-brasil,Arbitro,Atlético Mineiro,0,2,Cruzeiro,3,3,0,0,0,0,62194,59849,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2025/atletico-mineiro-x-cruzeiro/831738
+2025,2025-08-31,campeonato-brasileiro,Arbitro,Corinthians,1,1,Palmeiras,2,4,0,0,0,1,20001,20002,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/corinthians-x-palmeiras/829639
+2025,2025-09-07,campeonato-brasileiro,Arbitro,America F.c. Saf,1,1,Santa Cruz,3,1,0,0,0,0,62025,20039,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2025/america-fc-saf-x-santa-cruz/831767
+2025,2025-09-28,campeonato-brasileiro,Arbitro,Fluminense,2,0,Botafogo,2,2,0,0,0,0,20014,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/fluminense-x-botafogo/829677
+2025,2025-10-02,campeonato-brasileiro,Arbitro,Flamengo,0,0,Cruzeiro,3,7,0,1,0,0,20016,59849,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/flamengo-x-cruzeiro/829702
+2025,2025-10-05,campeonato-brasileiro,Arbitro,São Paulo,2,3,Palmeiras,3,6,0,0,0,0,20005,20002,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/sao-paulo-x-palmeiras/829719
+2025,2025-11-01,campeonato-brasileiro,AVAR2,Mirassol,0,0,Botafogo,,,,,,,20385,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/mirassol-x-botafogo/829774
+2025,2025-11-07,campeonato-brasileiro,Arbitro,Athletic SAF,2,1,Ferroviária,7,2,0,2,0,0,59896,20038,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2025/athletic-saf-x-ferroviaria/830049
+2025,2025-11-15,campeonato-brasileiro,Arbitro,Atlético Goianiense Saf,0,0,Operário,2,1,0,0,0,0,62261,20106,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2025/atletico-goianiense-saf-x-operario/830054
+2025,2025-11-19,campeonato-brasileiro,AVAR2,Santos FC,1,1,Mirassol,,,,,,,20008,20385,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/santos-fc-x-mirassol/829835
+2025,2025-12-07,campeonato-brasileiro,AVAR2,Atlético Mineiro,5,0,Vasco da Gama Saf,,,,,,,62194,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2025/atletico-mineiro-x-vasco-da-gama-saf/829877
+2026,2026-01-28,campeonato-brasileiro,Arbitro,Vitória,2,0,Remo,2,4,0,0,0,0,20018,20022,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/vitoria-x-remo/831897
+2026,2026-02-12,campeonato-brasileiro,Arbitro,Athletico Paranaense,2,1,Santos FC,2,4,0,1,1,0,20052,20008,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/athletico-paranaense-x-santos-fc/831916
+2026,2026-03-11,campeonato-brasileiro,Arbitro,Atlético Mineiro,1,0,Internacional,2,4,0,0,0,0,62194,20011,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/atletico-mineiro-x-internacional/831934
+2026,2026-03-18,campeonato-brasileiro,Arbitro,Bahia,2,0,Red Bull Bragantino,3,1,0,0,0,0,61377,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/bahia-x-red-bull-bragantino/831957
+2026,2026-03-22,campeonato-brasileiro,Arbitro,Cruzeiro,0,0,Santos FC,2,4,0,0,0,0,59849,20008,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/cruzeiro-x-santos-fc/831964
+2026,2026-04-01,campeonato-brasileiro,Arbitro,Coritiba SAF,1,1,Vasco da Gama Saf,2,1,0,0,0,0,61590,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/coritiba-saf-x-vasco-da-gama-saf/831977
+2026,2026-04-04,campeonato-brasileiro,Arbitro,Vila Nova,2,1,Atlético Goianiense Saf,3,2,0,0,1,0,20079,62261,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2026/vila-nova-x-atletico-goianiense-saf/832867
+2026,2026-04-12,campeonato-brasileiro,Arbitro,Cruzeiro,2,1,Red Bull Bragantino,0,2,0,0,0,0,59849,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/cruzeiro-x-red-bull-bragantino/831995
+2026,2026-04-21,copa-do-brasil,Arbitro,Paysandu,0,2,Vasco da Gama Saf,2,1,0,0,0,0,20017,60646,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2026/paysandu-x-vasco-da-gama-saf/834015
+2026,2026-04-25,campeonato-brasileiro,Arbitro,Bahia,2,2,Santos FC,3,4,0,0,0,2,61377,20008,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/bahia-x-santos-fc/832018
+2026,2026-05-02,campeonato-brasileiro,Arbitro,Botafogo,1,1,Náutico,2,2,0,0,0,0,56654,20023,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2026/botafogo-x-nautico/832942
+2026,2026-05-10,campeonato-brasileiro,Arbitro,Atlético Mineiro,1,1,Botafogo,0,2,0,0,0,0,62194,60175,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/atletico-mineiro-x-botafogo/832035
+2026,2026-05-13,copa-do-brasil,Arbitro,Coritiba SAF,0,2,Santos FC,3,5,0,0,0,0,61590,20008,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2026/coritiba-saf-x-santos-fc/834040
+2026,2026-05-16,campeonato-brasileiro,Arbitro,Internacional,4,1,Vasco da Gama Saf,2,2,0,1,0,0,20011,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/internacional-x-vasco-da-gama-saf/832046
+2026,2026-07-22,campeonato-brasileiro,Arbitro,Goiás,1,1,Sport Recife,3,0,0,0,0,0,20028,20010,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2026/goias-x-sport-recife/833067
+2026,2026-07-26,campeonato-brasileiro,Arbitro,Bahia,1,1,Corinthians,4,5,0,0,0,0,61377,20001,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/bahia-x-corinthians/832088
+2026,2026-08-01,copa-do-brasil,Arbitro,Vasco da Gama Saf,0,0,Fluminense,2,4,0,0,0,0,60646,20014,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2026/vasco-da-gama-saf-x-fluminense/834851
+2026,2026-08-08,campeonato-brasileiro,Arbitro,Remo,2,2,Atlético Mineiro,2,2,0,0,0,0,20022,62194,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/remo-x-atletico-mineiro/832109
+2026,2026-08-16,campeonato-brasileiro,Arbitro,Asa,1,1,Goiatuba,2,3,0,0,0,0,20108,20101,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-d/2026/asa-x-goiatuba/835102
+2026,2026-08-27,copa-do-brasil,Arbitro,Internacional,0,0,Grêmio,2,2,0,0,0,0,20011,20013,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2026/internacional-x-gremio/835150
+2026,2026-09-05,campeonato-brasileiro,Arbitro,Juventude,2,2,Atlético Goianiense Saf,3,5,0,0,0,0,20027,62261,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-b/2026/juventude-x-atletico-goianiense-saf/833141
+2026,2026-09-13,campeonato-brasileiro,Arbitro,Mirassol,2,2,Vitória,5,5,0,0,0,0,20385,20018,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/mirassol-x-vitoria/832155
+2026,2026-09-20,campeonato-brasileiro,Arbitro,Corinthians,1,3,Fluminense,3,5,0,0,0,0,20001,20014,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/corinthians-x-fluminense/832164
+2026,2026-10-08,campeonato-brasileiro,Arbitro,Athletico Paranaense,2,2,Atlético Mineiro,0,2,0,1,0,0,20052,62194,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/athletico-paranaense-x-atletico-mineiro/832178
+2026,2026-10-11,campeonato-brasileiro,Arbitro,Bahia,1,0,Mirassol,1,4,0,0,1,0,61377,20385,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/bahia-x-mirassol/832189
+2026,2026-10-18,campeonato-brasileiro,Arbitro,Fluminense,1,2,Santos FC,2,1,0,0,0,0,20014,20008,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/fluminense-x-santos-fc/832191
+2026,2026-10-26,campeonato-brasileiro,Arbitro,Coritiba SAF,0,1,Grêmio,1,0,0,0,0,0,61590,20013,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/coritiba-saf-x-gremio/832208
+2026,2026-11-04,campeonato-brasileiro,Arbitro,Athletico Paranaense,1,3,Vasco da Gama Saf,3,1,1,0,0,0,20052,60646,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/athletico-paranaense-x-vasco-da-gama-saf/832228
+2026,2026-11-07,copa-do-brasil,Arbitro,Atlético Mineiro,1,1,Grêmio,2,2,1,0,0,0,62194,20013,/futebol-brasileiro/jogos/copa-do-brasil/profissional/2026/atletico-mineiro-x-gremio/835310
+2026,2026-11-19,campeonato-brasileiro,Arbitro,Vitória,2,1,Red Bull Bragantino,2,6,0,0,0,0,20018,20007,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/vitoria-x-red-bull-bragantino/832239
+2026,2026-11-23,campeonato-brasileiro,Arbitro,Santos FC,0,2,Grêmio,3,2,0,0,0,1,20008,20013,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/santos-fc-x-gremio/832243
+2026,2026-11-28,campeonato-brasileiro,Arbitro,Botafogo,1,2,Bahia,1,1,0,0,1,0,60175,61377,/futebol-brasileiro/jogos/campeonato-brasileiro/serie-a/2026/botafogo-x-bahia/832252
