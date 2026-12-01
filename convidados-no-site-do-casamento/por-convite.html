@@ -67,6 +67,15 @@
   .tema { position: fixed; top: 12px; right: 12px; background: var(--cartao); color: var(--texto); border: 1px solid var(--linha);
           border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; z-index: 3; }
   h3 { font-size: 1.05rem; margin: 36px 0 4px; }
+  .abas { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+  ol.rank { list-style: none; padding: 0; margin: 0; }
+  ol.rank li { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--linha); }
+  ol.rank li:last-child { border-bottom: 0; }
+  ol.rank .pos { font-size: 1.15rem; text-align: center; font-variant-numeric: tabular-nums; color: var(--texto-2); font-weight: 700; }
+  ol.rank .quem b { display: block; }
+  ol.rank .quem small { color: var(--texto-2); }
+  ol.rank .val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  ol.rank li.top { background: var(--anonimo); border-radius: 8px; }
   .nota { color: var(--texto-2); font-size: 0.88rem; }
 </style>
 </head>
@@ -112,6 +121,12 @@
 
   let filtro = "todos", busca = "", ordem = "situacao";
   $("conteudo").innerHTML = `
+    <div class="cartao">
+      <div class="topo"><h2>🏆 Top 10</h2></div>
+      <div class="abas" id="abas-rank"></div>
+      <ol class="rank" id="rank"></ol>
+      <p class="nota" id="rank-nota" style="margin:10px 0 0"></p>
+    </div>
     <div class="barra">
       <button class="filtro" data-f="todos" aria-pressed="true">Todos (${D.convites.length})</button>
       <button class="filtro" data-f="abriu e não respondeu" aria-pressed="false">Abriram e não responderam (${contagem("abriu e não respondeu")})</button>
@@ -194,9 +209,62 @@
       <details><summary>Linha do tempo (${a.linha_do_tempo.length} visitas)</summary>${linhaDoTempo(a.linha_do_tempo)}</details>
     </div>`).join("");
 
-  document.querySelectorAll(".filtro").forEach((bt) => bt.addEventListener("click", () => {
+  // Ranking
+  const nomes = (c) => c.pessoas.map((p) => p.nome).join(", ");
+  const RANKS = {
+    abrir: {
+      titulo: "🏃 Abriram mais rápido",
+      nota: "Do envio pelo notebook dos noivos até o convidado abrir o link.",
+      lista: () => D.convites.filter((c) => c.abriu_apos_min != null).sort((a, b) => a.abriu_apos_min - b.abriu_apos_min),
+      valor: (c) => espera(c.abriu_apos_min),
+      extra: (c) => `enviado ${c.enviado_em}`,
+    },
+    responder: {
+      titulo: "✅ Responderam mais rápido",
+      nota: "Do envio até a primeira resposta gravada pelo site.",
+      lista: () => D.convites.filter((c) => c.respondeu_apos_min != null).sort((a, b) => a.respondeu_apos_min - b.respondeu_apos_min),
+      valor: (c) => espera(c.respondeu_apos_min),
+      extra: (c) => `enviado ${c.enviado_em} · respondeu ${c.respondeu_em}`,
+    },
+    visitas: {
+      titulo: "🔁 Mais visitaram o site",
+      nota: "Visitas de todos os aparelhos ligados ao convite, inclusive antes de abrir o link. Aparelho que abriu mais de um convite conta em todos eles.",
+      lista: () => D.convites.filter((c) => c.visitas > 0).sort((a, b) => b.visitas - a.visitas || b.dias - a.dias),
+      valor: (c) => `${c.visitas} visitas`,
+      extra: (c) => `${c.aparelhos.length} aparelho(s) · ${c.dias} dia(s)`,
+    },
+    demorou: {
+      titulo: "🐢 Mais demoraram pra abrir",
+      nota: "Os que abriram mais tempo depois do envio. Quem nunca abriu não entra (está no filtro 'Nunca abriram').",
+      lista: () => D.convites.filter((c) => c.abriu_apos_min != null).sort((a, b) => b.abriu_apos_min - a.abriu_apos_min),
+      valor: (c) => espera(c.abriu_apos_min),
+      extra: (c) => `enviado ${c.enviado_em} · ${c.situacao}`,
+    },
+  };
+  let rank = "abrir";
+  const medalha = ["🥇", "🥈", "🥉"];
+  $("abas-rank").innerHTML = Object.entries(RANKS).map(([k, r]) =>
+    `<button class="filtro" data-r="${k}" aria-pressed="${k === rank}">${esc(r.titulo)}</button>`).join("");
+  function desenharRank() {
+    const r = RANKS[rank];
+    $("rank").innerHTML = r.lista().slice(0, 10).map((c, i) => `
+      <li class="${i < 3 ? "top" : ""}">
+        <span class="pos">${i < 3 ? medalha[i] : i + 1 + "º"}</span>
+        <span class="quem"><b>${esc(c.convite)}</b><small>${esc(nomes(c))} · ${esc(r.extra(c))}</small></span>
+        <span class="val">${esc(r.valor(c))}</span>
+      </li>`).join("");
+    $("rank-nota").textContent = r.nota;
+  }
+  document.querySelectorAll("#abas-rank .filtro").forEach((bt) => bt.addEventListener("click", () => {
+    rank = bt.dataset.r;
+    document.querySelectorAll("#abas-rank .filtro").forEach((x) => x.setAttribute("aria-pressed", String(x === bt)));
+    desenharRank();
+  }));
+  desenharRank();
+
+  document.querySelectorAll(".barra .filtro").forEach((bt) => bt.addEventListener("click", () => {
     filtro = bt.dataset.f;
-    document.querySelectorAll(".filtro").forEach((x) => x.setAttribute("aria-pressed", String(x === bt)));
+    document.querySelectorAll(".barra .filtro").forEach((x) => x.setAttribute("aria-pressed", String(x === bt)));
     desenhar();
   }));
   $("busca").addEventListener("input", (e) => { busca = e.target.value; desenhar(); });
