@@ -53,6 +53,7 @@ Antes do commit, conferi `numeros.js`, `resumo.md` e `pagina.html` contra todos 
 ## Cuidados
 
 - **Quem é equipe é decidido por regra:** o meu PC (Linux), todo aparelho que apareceu antes de 05/11 (a primeira confirmação de um convidado), quem veio da planilha ou do ambiente de teste e as "rajadas" (3 ou mais visitantes novos no mesmo aparelho no mesmo minuto, cada um abrindo um convite diferente). Se um dos noivos trocou de celular depois de 05/11, ele entrou como convidado.
+- **Conferido em 30/11:** os meus aparelhos são o iPhone 14 e o PC Linux, os dois presentes desde outubro e fora da conta inteiros. O notebook Windows que abriu dezenas de links em sequência (03, 04, 06 e 08/11) é dos noivos mandando os convites, e também está fora desde 13/10. As sequências de vários links diferentes em poucos minutos foram eu e os noivos testando. As visitas de iPhone perto dos meus horários de teste que sobraram na conta são de convidados abrindo o próprio convite.
 - **Visitante não é pessoa:** o código fica no navegador. A mesma pessoa no celular e no computador conta duas vezes, e o navegador de dentro do WhatsApp às vezes não guarda nada entre uma visita e outra.
 - **"Sem origem"** é o navegador não contando de onde veio. Os links foram mandados por WhatsApp, então é quase certo que a maior parte veio de lá, mas o dado não diz.
 - O tempo até responder vai do primeiro evento com o código do convite até a primeira resposta gravada. Quem respondeu pela busca de nome, sem o link, entra a partir do momento em que o convite apareceu na tela.

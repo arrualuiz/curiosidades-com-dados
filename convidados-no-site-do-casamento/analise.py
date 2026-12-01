@@ -117,7 +117,8 @@ def separar_equipe(eventos):
             equipe[v] = "o meu PC (Linux)"
         elif primeiro[v] < ABERTURA:
             equipe[v] = "testes antes de abrir aos convidados"
-        elif any(detalhes(e).get("teste") or detalhes(e).get("referencia") in ORIGENS_DA_EQUIPE
+        elif any(detalhes(e).get("teste") or "test" in str(e.get("alvo") or "").lower()
+                 or detalhes(e).get("referencia") in ORIGENS_DA_EQUIPE
                  or str(detalhes(e).get("referencia", "")).startswith("localhost") for e in es):
             equipe[v] = "veio da planilha ou do ambiente de teste"
     # Rajada: 3 ou mais visitantes novos no mesmo aparelho em 1 minuto, cada um abrindo um convite diferente.
