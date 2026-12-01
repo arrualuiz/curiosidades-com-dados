@@ -123,6 +123,7 @@
         <option value="visitas">Ordem: mais visitas</option>
         <option value="ultima">Ordem: visita mais recente</option>
         <option value="espera">Ordem: demorou mais pra responder</option>
+        <option value="abrir">Ordem: demorou mais pra abrir depois do envio</option>
       </select>
     </div>
     <div id="lista"></div>
@@ -155,6 +156,7 @@
       visitas: (x, y) => y.visitas - x.visitas,
       ultima: (x, y) => (y.ultima_ordem || "").localeCompare(x.ultima_ordem || ""),
       espera: (x, y) => (y.espera_min ?? -1) - (x.espera_min ?? -1),
+      abrir: (x, y) => (y.abriu_apos_min ?? -1) - (x.abriu_apos_min ?? -1),
     };
     lista = lista.sort(por[ordem]);
     $("lista").innerHTML = lista.length ? lista.map((c) => {
@@ -169,11 +171,14 @@
           <div><b>${c.dias}</b>dia(s) diferentes</div>
           <div><b>${esc(c.primeira)}</b>primeira visita</div>
           <div><b>${esc(c.ultima)}</b>última visita</div>
+          <div><b>${esc(c.enviado_em || "—")}</b>enviado (pelo notebook)</div>
+          <div><b>${esc(espera(c.abriu_apos_min))}</b>do envio até abrir</div>
+          <div><b>${esc(espera(c.respondeu_apos_min))}</b>do envio até responder</div>
           <div><b>${esc(espera(c.espera_min))}</b>do link até responder</div>
         </div>
         ${aparelhos(c.aparelhos)}
         <details><summary>Linha do tempo (${c.linha_do_tempo.length} visitas${anon ? `, ${anon} antes de se identificar` : ""})</summary>${linhaDoTempo(c.linha_do_tempo)}</details>`
-        : `<p class="nota">Nenhuma visita com o link deste convite.${c.situacao === "respondeu" ? " A resposta foi anotada direto na planilha." : ""}</p>`}
+        : `<p class="nota">${c.enviado_em ? `Enviado em ${esc(c.enviado_em)} (pelo notebook dos noivos). ` : ""}Nenhuma visita com o link deste convite.${c.situacao === "respondeu" ? " A resposta foi anotada direto na planilha." : ""}</p>`}
       </div>`;
     }).join("") : `<div class="cartao vazio">Nenhum convite com esse filtro.</div>`;
   }

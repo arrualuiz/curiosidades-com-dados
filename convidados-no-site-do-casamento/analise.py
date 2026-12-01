@@ -178,6 +178,54 @@ def grupo_publico(aparelho, largura):
     return {"Android": "celular Android", "Windows": "computador Windows", "Mac": "Mac"}.get(sistema, "outros")
 
 
+# ---------- Envio dos convites ----------
+
+# Os noivos mandaram os links pelo WhatsApp Web do notebook (Windows) e abriam cada link antes de mandar.
+# Então o envio de um convite é a última vez que um aparelho Windows da equipe abriu aquele link
+# antes de o convidado abrir pela primeira vez. Sequências antigas (testes) são superadas pelas mais novas.
+FAIXAS_ENVIO = [("até 5 min", 5), ("5 a 30 min", 30), ("30 min a 2 h", 120), ("2 h a 1 dia", 1440),
+                ("mais de 1 dia", float("inf"))]
+
+
+def envios(eventos, equipe, convites_ids):
+    """{convite: (envio, primeira abertura do convidado ou None)}"""
+    primeira = {}
+    for e in eventos:
+        cid = str(e.get("convite_id") or "")
+        if e["visitante"] not in equipe and cid in convites_ids:
+            primeira.setdefault(cid, e["data_hora"])
+    do_notebook = defaultdict(list)
+    for e in eventos:
+        cid = str(e.get("convite_id") or "")
+        if e["visitante"] in equipe and str(e.get("aparelho", "")).startswith("Windows") and cid in convites_ids:
+            do_notebook[cid].append(e["data_hora"])
+    saida = {}
+    for cid, ts in do_notebook.items():
+        antes = [t for t in ts if cid not in primeira or t <= primeira[cid]]
+        if antes:
+            saida[cid] = (max(antes), primeira.get(cid))
+    return saida, primeira
+
+
+def por_faixa(minutos):
+    c = Counter()
+    for m in minutos:
+        c[next(n for n, limite in FAIXAS_ENVIO if m <= limite)] += 1
+    return [{"faixa": n, "convites": c[n]} for n, _ in FAIXAS_ENVIO]
+
+
+def ondas(momentos, intervalo_min=60):
+    """Agrupa os envios: um novo bloco começa depois de mais de 1 hora sem envio."""
+    blocos = []
+    for t in sorted(momentos):
+        if blocos and (t - blocos[-1][-1]).total_seconds() / 60 <= intervalo_min:
+            blocos[-1].append(t)
+        else:
+            blocos.append([t])
+    return [{"dia": b[0].strftime("%d/%m"), "semana": SEMANA[b[0].weekday()], "de": b[0].strftime("%H:%M"),
+             "ate": b[-1].strftime("%H:%M"), "convites": len(b)} for b in blocos]
+
+
 # ---------- As contas ----------
 
 def pct(a, b):
@@ -310,6 +358,22 @@ def analisar(abas):
                                 for e in ev if e["evento"] == "presente_aberto")
     presentes_abertos.pop("", None)
 
+    # --- Do envio até abrir e responder ---
+    enviados, _ = envios(eventos, equipe, set(por_convite))
+    ate_abrir = [(p - t).total_seconds() / 60 for t, p in enviados.values() if p]
+    ate_responder = [(primeira_resposta[c] - t).total_seconds() / 60 for c, (t, p) in enviados.items()
+                     if c in primeira_resposta and primeira_resposta[c] >= t]
+    envio = {
+        "convites_com_envio": len(enviados),
+        "ondas": ondas([t for t, _ in enviados.values()]),
+        "abrir_mediana_min": mediana(ate_abrir),
+        "abrir_faixas": por_faixa(ate_abrir),
+        "responder_mediana_min": mediana(ate_responder),
+        "responder_faixas": por_faixa(ate_responder),
+        "nao_abriram": sum(1 for t, p in enviados.values() if not p),
+        "abertos_sem_envio_visto": len(abertos - set(enviados)),
+    }
+
     # --- Quando ---
     inicio_sessao = {s: es[0]["data_hora"] for s, es in sessoes.items()}
     primeiro_visitante = {v: es[0]["data_hora"] for v, es in visitantes.items()}
@@ -418,6 +482,7 @@ def analisar(abas):
         "limpeza": limpeza,
         "funil_convites": funil_convites,
         "tempo_resposta": tempo_resposta,
+        "envio": envio,
         "funil_rsvp": funil_rsvp,
         "funil_presente": funil_presente,
         "deixou": deixou,
@@ -565,6 +630,7 @@ def por_convite(abas):
         if str(e.get("convite_id") or "") in convites:
             vis_do_convite[str(e["convite_id"])].add(e["visitante"])
     primeiro_convite = {v: next((e["data_hora"] for e in es if e.get("convite_id")), None) for v, es in por_vis.items()}
+    enviados, _ = envios(eventos, equipe, set(convites))
     primeira_resposta = {}
     for c in sorted((c for c in abas["confirmacao"] if isinstance(c.get("data_hora"), datetime)), key=lambda c: c["data_hora"]):
         primeira_resposta.setdefault(str(c["convite_id"]), c["data_hora"])
@@ -631,6 +697,11 @@ def por_convite(abas):
             "ultima_ordem": todas[-1]["data_hora"].isoformat() if todas else "",
             "espera_min": round((resp - abriu).total_seconds() / 60, 1) if resp and abriu and resp >= abriu else None,
             "respondeu_em": resp.strftime("%d/%m %H:%M") if resp else "",
+            "enviado_em": enviados[cid][0].strftime("%d/%m %H:%M") if cid in enviados else "",
+            "abriu_apos_min": round((enviados[cid][1] - enviados[cid][0]).total_seconds() / 60, 1)
+                              if cid in enviados and enviados[cid][1] else None,
+            "respondeu_apos_min": round((resp - enviados[cid][0]).total_seconds() / 60, 1)
+                                  if cid in enviados and resp and resp >= enviados[cid][0] else None,
             "aparelhos": aparelhos(vs, cid),
             "linha_do_tempo": visitas(vs, cid),
         })

@@ -11,6 +11,7 @@
 - **Só 31% dos eventos eram de convidados.** Dos 3.429 eventos da planilha, 2.370 eram meus (construindo e testando desde outubro) e dos noivos conferindo. A parte mais trabalhosa foi separar isso.
 - **85 convidados, em 197 visitas, de 05 a 29/11.** 89% entraram pelo celular e 68% por iPhone.
 - **O link pessoal funciona:** 35 dos 45 convites responderam pelo site, e a mediana entre abrir o link e responder é de 2,3 minutos. 22 responderam em até 5 minutos e 9 deixaram pra depois (mais de um dia).
+- **Dá para saber quando cada convite foi mandado:** os noivos abriam cada link no notebook antes de mandar pelo WhatsApp Web. Foram 3 ondas, a maior em 08/11 (domingo), das 12h47 às 13h58, com 25 convites. Do envio até abrir, a mediana é de 1h38; do envio até responder, 2h21. A pessoa demora pra abrir, mas quando abre, responde em 2 minutos.
 - **Sobram 10 convites sem resposta:** 6 abriram o link e não responderam, e 4 nunca abriram.
 - **A lista de presentes é muito vista e pouco aberta:** 89 visitas viram a lista, 18 abriram algum presente.
 - **As pessoas entram no almoço e no começo da noite** (das 9h às 14h e das 18h às 20h), e o pico foi um domingo, 08/11.

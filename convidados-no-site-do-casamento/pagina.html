@@ -152,6 +152,20 @@
     <details><summary>Ver como tabela</summary><div id="t-espera"></div></details>
   </div>
 
+  <h3>Do envio até abrir</h3>
+  <p id="envio-texto"></p>
+  <div class="cartao">
+    <h3 style="margin-top:0">As ondas de envio</h3>
+    <div class="tabela-larga"><div id="t-ondas"></div></div>
+  </div>
+  <div class="grade2">
+    <div class="cartao"><h3 style="margin-top:0">Do envio até abrir o link</h3><div class="hb" id="g-envio-abrir"></div>
+      <details><summary>Ver como tabela</summary><div id="t-envio-abrir"></div></details></div>
+    <div class="cartao"><h3 style="margin-top:0">Do envio até responder</h3><div class="hb" id="g-envio-responder"></div>
+      <details><summary>Ver como tabela</summary><div id="t-envio-responder"></div></details></div>
+  </div>
+  <p class="nota">Como eu sei quando o convite foi mandado: os noivos mandaram os links pelo WhatsApp Web do notebook e abriam cada link antes de enviar. O envio é a última vez que o notebook abriu aquele link antes de o convidado abrir. As sequências mais antigas, de 03 e 04/11, eram testes: os mesmos links foram abertos de novo depois. Ficam de fora <span id="sem-envio"></span> convites que o convidado abriu sem o notebook ter aberto antes (mandados por outro caminho).</p>
+
   <h2>O caminho dentro do site</h2>
   <p>Contando por visita: de quem abriu cada tela, quantos chegaram na etapa seguinte.</p>
   <div class="grade2">
@@ -324,6 +338,18 @@
   const lento = T.faixas[T.faixas.length - 1].convites;
   $("espera-texto").innerHTML = `Medido do primeiro evento com o código do convite até a primeira resposta gravada. <b>${rapido} de ${T.convites_medidos} convites responderam em até 5 minutos</b>: abriu, respondeu, pronto. Mas <b>${lento} deixaram pra depois</b> e só responderam mais de um dia depois de abrir. Uma vez resolvido, ${T.voltaram_pra_ver_a_resposta} visitantes ainda voltaram para ver a resposta que tinham dado.`;
   hb("g-espera", T.faixas, "faixa", "convites", "convites");
+
+  // Envio
+  const E = D.envio;
+  const hm = (m) => m == null ? "—" : m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)}h${String(Math.round(m % 60)).padStart(2, "0")}`;
+  $("t-ondas").innerHTML = `<table><thead><tr><th>Dia</th><th>Horário</th><th class="n">Convites enviados</th></tr></thead><tbody>` +
+    E.ondas.map((o) => `<tr><td>${esc(o.dia)} (${esc(o.semana)})</td><td>${esc(o.de)} às ${esc(o.ate)}</td><td class="n">${o.convites}</td></tr>`).join("") + `</tbody></table>`;
+  hb("g-envio-abrir", E.abrir_faixas, "faixa", "convites", "convites");
+  hb("g-envio-responder", E.responder_faixas, "faixa", "convites", "convites");
+  $("sem-envio").textContent = E.abertos_sem_envio_visto;
+  const maior = [...E.ondas].sort((a, b) => b.convites - a.convites)[0];
+  const rapidos = E.abrir_faixas[0].convites + E.abrir_faixas[1].convites;
+  $("envio-texto").innerHTML = `Deu até para descobrir quando cada convite foi mandado. Os noivos mandaram ${E.convites_com_envio} convites em <b>${E.ondas.length} ondas</b>; a maior foi ${esc(maior.dia)} (${esc(maior.semana)}), das ${esc(maior.de)} às ${esc(maior.ate)}, com ${maior.convites} convites. Do envio até o convidado abrir o link, a mediana é de <b>${hm(E.abrir_mediana_min)}</b>: só ${rapidos} abriram em menos de meia hora. E do envio até responder, <b>${hm(E.responder_mediana_min)}</b>. Ou seja: a pessoa demora pra abrir, mas quando abre, responde na hora (a mediana do link até a resposta é de ${nf(T.mediana_min, 1)} min). ${E.nao_abriram} convites enviados nunca foram abertos.`;
 
   // Caminho
   hb("g-rsvp", D.funil_rsvp, "etapa", "sessoes", "visitas");

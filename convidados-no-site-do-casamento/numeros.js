@@ -84,6 +84,80 @@ window.DADOS = {
   "pessoas_que_mudaram_ou_repetiram": 29,
   "voltaram_pra_ver_a_resposta": 26
  },
+ "envio": {
+  "convites_com_envio": 42,
+  "ondas": [
+   {
+    "dia": "04/11",
+    "semana": "qua",
+    "de": "22:23",
+    "ate": "22:26",
+    "convites": 2
+   },
+   {
+    "dia": "06/11",
+    "semana": "sex",
+    "de": "09:14",
+    "ate": "10:10",
+    "convites": 15
+   },
+   {
+    "dia": "08/11",
+    "semana": "dom",
+    "de": "12:47",
+    "ate": "13:58",
+    "convites": 25
+   }
+  ],
+  "abrir_mediana_min": 97.6,
+  "abrir_faixas": [
+   {
+    "faixa": "até 5 min",
+    "convites": 4
+   },
+   {
+    "faixa": "5 a 30 min",
+    "convites": 5
+   },
+   {
+    "faixa": "30 min a 2 h",
+    "convites": 12
+   },
+   {
+    "faixa": "2 h a 1 dia",
+    "convites": 11
+   },
+   {
+    "faixa": "mais de 1 dia",
+    "convites": 6
+   }
+  ],
+  "responder_mediana_min": 140.6,
+  "responder_faixas": [
+   {
+    "faixa": "até 5 min",
+    "convites": 0
+   },
+   {
+    "faixa": "5 a 30 min",
+    "convites": 5
+   },
+   {
+    "faixa": "30 min a 2 h",
+    "convites": 9
+   },
+   {
+    "faixa": "2 h a 1 dia",
+    "convites": 8
+   },
+   {
+    "faixa": "mais de 1 dia",
+    "convites": 11
+   }
+  ],
+  "nao_abriram": 4,
+  "abertos_sem_envio_visto": 3
+ },
  "funil_rsvp": [
   {
    "etapa": "abriu a confirmação de presença",
