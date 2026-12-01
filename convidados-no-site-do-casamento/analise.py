@@ -131,6 +131,52 @@ def separar_equipe(eventos):
     return equipe
 
 
+# ---------- Modelo provável do iPhone pela largura da tela ----------
+
+# No iPhone, a largura da página em pé (em px de CSS) é a mesma para toda a família de tela.
+# Com o "Zoom de tela" ligado (Ajustes → Tela e Brilho), o iPhone finge ser um modelo menor.
+MODELOS_IPHONE = {
+    320: "iPhone SE 1ª geração (ou outro com zoom de tela)",
+    375: "iPhone SE 2ª/3ª, 6 a 8, X, XS, 11 Pro ou mini",
+    390: "iPhone 12, 13, 14 ou 16e",
+    393: "iPhone 14 Pro, 15, 15 Pro ou 16",
+    402: "iPhone 16 Pro, 17 ou 17 Pro",
+    414: "iPhone XR, 11, XS Max, 11 Pro Max ou Plus antigo",
+    420: "iPhone Air",
+    428: "iPhone 12/13 Pro Max ou 14 Plus",
+    430: "iPhone 14 Pro Max, 15 Plus, 15 Pro Max ou 16 Plus",
+    440: "iPhone 16 Pro Max ou 17 Pro Max",
+}
+MINIMO_DO_GRUPO = 3  # na página pública, grupo com menos gente que isso vira "outros"
+
+
+def tela_em_pe(es):
+    """(largura, altura) mais usada com o aparelho em pé; se nunca ficou em pé, a mais usada."""
+    telas = Counter(str(e.get("tela") or "") for e in es)
+    medidas = []
+    for t, _ in telas.most_common():
+        try:
+            w, h = (int(x) for x in t.split("x"))
+            medidas.append((w, h))
+        except ValueError:
+            pass
+    em_pe = [m for m in medidas if m[0] < m[1]]
+    return (em_pe or medidas or [(0, 0)])[0]
+
+
+def modelo(aparelho, largura):
+    if str(aparelho).startswith("iPhone"):
+        return MODELOS_IPHONE.get(largura, f"iPhone com largura {largura} px (zoom ou janela dividida)")
+    return ""
+
+
+def grupo_publico(aparelho, largura):
+    sistema = str(aparelho).split(" · ")[0]
+    if sistema == "iPhone":
+        return MODELOS_IPHONE.get(largura, "iPhone de largura incomum")
+    return {"Android": "celular Android", "Windows": "computador Windows", "Mac": "Mac"}.get(sistema, "outros")
+
+
 # ---------- As contas ----------
 
 def pct(a, b):
@@ -346,6 +392,21 @@ def analisar(abas):
         junta[x["sessoes"]] += x["n"]
     reconhecimento["sessoes_por_visitante"] = [{"sessoes": k, "visitantes": junta[k]} for k in ("1", "2", "3 a 5", "6 ou mais") if junta[k]]
 
+    # Aparelhos mais recorrentes, em grupos de pelo menos MINIMO_DO_GRUPO visitantes
+    grupos = defaultdict(list)
+    for v, es in visitantes.items():
+        grupos[grupo_publico(es[0]["aparelho"], tela_em_pe(es)[0])].append(es)
+    pequenos = [g for g, lista in grupos.items() if len(lista) < MINIMO_DO_GRUPO or g == "outros"]
+    for g in pequenos:
+        grupos["outros (grupos com menos de 3 pessoas)"] += grupos.pop(g)
+    recorrentes = []
+    for g, lista in grupos.items():
+        ses = [len({e["sessao"] for e in es}) for es in lista]
+        recorrentes.append({"grupo": g, "visitantes": len(lista), "visitas": sum(ses),
+                            "voltaram": pct(sum(1 for n in ses if n >= 2), len(lista)),
+                            "visitas_por_visitante": round(sum(ses) / len(lista), 1)})
+    recorrentes.sort(key=lambda r: (r["grupo"].startswith("outros"), -r["visitas"]))
+
     erros_rsvp = [e for e in ev if e["evento"] == "rsvp_erro_ao_salvar"]
     recuperados = sum(1 for e in erros_rsvp if any(x["evento"] == "rsvp_concluido" and x["data_hora"] > e["data_hora"]
                                                    for x in visitantes[e["visitante"]]))
@@ -372,6 +433,7 @@ def analisar(abas):
         "por_semana": [{"dia": SEMANA[i], "sessoes": por_semana.get(i, 0)} for i in range(7)],
         "origens": [{"origem": k, "sessoes": n} for k, n in origens.most_common()],
         "aparelhos": [{"aparelho": k, "visitantes": n} for k, n in aparelho_vis.most_common()],
+        "recorrentes": recorrentes,
         "sistemas": [{"sistema": k, "visitantes": n} for k, n in sistema.most_common()],
         "telas": [{"tela": k, "visitantes": n} for k, n in largura.most_common()],
         "paginas": [{"pagina": k, "vistas": n} for k, n in paginas.most_common()],
@@ -542,7 +604,9 @@ def por_convite(abas):
         for v in visitantes:
             es = por_vis[v]
             outros = sorted(nome_do_convite[c] for c in convites_do_vis[v] if c != cid)
-            lista.append({"aparelho": es[0]["aparelho"], "tela": es[0].get("tela") or "", "outros_convites": outros,
+            w, h = tela_em_pe(es)
+            lista.append({"aparelho": es[0]["aparelho"], "tela": f"{w}x{h}", "modelo": modelo(es[0]["aparelho"], w),
+                          "outros_convites": outros,
                           "visitas": len({e["sessao"] for e in es}),
                           "de": es[0]["data_hora"].strftime("%d/%m"), "ate": es[-1]["data_hora"].strftime("%d/%m")})
         return sorted(lista, key=lambda a: -a["visitas"])
@@ -569,10 +633,28 @@ def por_convite(abas):
             "aparelhos": aparelhos(vs, cid),
             "linha_do_tempo": visitas(vs, cid),
         })
+    # Telas de iPhone: cada largura, as alturas vistas e de quais convites são os aparelhos
+    telas = defaultdict(lambda: {"aparelhos": 0, "alturas": Counter(), "convites": Counter(), "sem_convite": 0})
+    for v, es in por_vis.items():
+        if not str(es[0]["aparelho"]).startswith("iPhone"):
+            continue
+        w, h = tela_em_pe(es)
+        t = telas[w]
+        t["aparelhos"] += 1
+        t["alturas"][h] += 1
+        if convites_do_vis[v]:
+            for c in convites_do_vis[v]:
+                t["convites"][nome_do_convite[c]] += 1
+        else:
+            t["sem_convite"] += 1
+    telas_iphone = [{"largura": w, "modelo": modelo("iPhone", w), "aparelhos": t["aparelhos"],
+                     "alturas": sorted(t["alturas"]), "convites": sorted(t["convites"].items()), "sem_convite": t["sem_convite"]}
+                    for w, t in sorted(telas.items(), key=lambda x: -x[1]["aparelhos"])]
     sem_nome = [v for v in por_vis if not any(e.get("convite_id") for e in por_vis[v])]
     anonimos = [{"aparelhos": aparelhos([v]), "linha_do_tempo": visitas([v])} for v in
                 sorted(sem_nome, key=lambda v: por_vis[v][0]["data_hora"])]
-    return {"gerado_em": datetime.now().strftime("%d/%m/%Y %H:%M"), "convites": saida, "sem_nome": anonimos}
+    return {"gerado_em": datetime.now().strftime("%d/%m/%Y %H:%M"), "convites": saida, "sem_nome": anonimos,
+            "telas_iphone": telas_iphone}
 
 
 def main():

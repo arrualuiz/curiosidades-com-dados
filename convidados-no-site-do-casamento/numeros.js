@@ -489,6 +489,78 @@ window.DADOS = {
    "visitantes": 1
   }
  ],
+ "recorrentes": [
+  {
+   "grupo": "celular Android",
+   "visitantes": 18,
+   "visitas": 64,
+   "voltaram": 61,
+   "visitas_por_visitante": 3.6
+  },
+  {
+   "grupo": "iPhone 12, 13, 14 ou 16e",
+   "visitantes": 17,
+   "visitas": 25,
+   "voltaram": 18,
+   "visitas_por_visitante": 1.5
+  },
+  {
+   "grupo": "iPhone 16 Pro, 17 ou 17 Pro",
+   "visitantes": 8,
+   "visitas": 25,
+   "voltaram": 38,
+   "visitas_por_visitante": 3.1
+  },
+  {
+   "grupo": "computador Windows",
+   "visitantes": 9,
+   "visitas": 24,
+   "voltaram": 22,
+   "visitas_por_visitante": 2.7
+  },
+  {
+   "grupo": "iPhone 16 Pro Max ou 17 Pro Max",
+   "visitantes": 10,
+   "visitas": 18,
+   "voltaram": 30,
+   "visitas_por_visitante": 1.8
+  },
+  {
+   "grupo": "iPhone 14 Pro Max, 15 Plus, 15 Pro Max ou 16 Plus",
+   "visitantes": 8,
+   "visitas": 15,
+   "voltaram": 38,
+   "visitas_por_visitante": 1.9
+  },
+  {
+   "grupo": "iPhone XR, 11, XS Max, 11 Pro Max ou Plus antigo",
+   "visitantes": 4,
+   "visitas": 10,
+   "voltaram": 50,
+   "visitas_por_visitante": 2.5
+  },
+  {
+   "grupo": "iPhone 14 Pro, 15, 15 Pro ou 16",
+   "visitantes": 6,
+   "visitas": 10,
+   "voltaram": 33,
+   "visitas_por_visitante": 1.7
+  },
+  {
+   "grupo": "iPhone SE 1ª geração (ou outro com zoom de tela)",
+   "visitantes": 3,
+   "visitas": 3,
+   "voltaram": 0,
+   "visitas_por_visitante": 1.0
+  },
+  {
+   "grupo": "outros (grupos com menos de 3 pessoas)",
+   "visitantes": 2,
+   "visitas": 3,
+   "voltaram": 50,
+   "visitas_por_visitante": 1.5
+  }
+ ],
  "sistemas": [
   {
    "sistema": "iPhone",

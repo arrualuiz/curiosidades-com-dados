@@ -52,6 +52,7 @@
   .aparelho { border: 1px solid var(--linha); border-radius: 10px; padding: 6px 10px; font-size: 0.85rem; }
   .aparelho small { color: var(--texto-2); display: block; }
   .aparelho small.outros { color: var(--meio-texto); }
+  .aparelho small.modelo { color: var(--azul); }
   details { margin-top: 8px; }
   summary { cursor: pointer; color: var(--azul); font-size: 0.88rem; }
   ol.tempo { list-style: none; padding: 0; margin: 10px 0 0; border-left: 2px solid var(--linha); }
@@ -125,7 +126,10 @@
       </select>
     </div>
     <div id="lista"></div>
-    <h3>Visitantes que nunca abriram um link pessoal (${D.sem_nome.length})</h3>
+    <h3>Telas de iPhone: quem tem o quê</h3>
+    <p class="nota">Cada largura de tela (em pé) é uma família de iPhone. Aqui estão juntos os aparelhos de cada uma, com os convites que eles abriram. Dois aparelhos da mesma largura no mesmo convite costumam ser o casal com o mesmo modelo, ou a mesma pessoa abrindo pelo WhatsApp e pelo Safari. Com o "Zoom de tela" ligado, o iPhone aparece como um modelo menor.</p>
+    <div id="telas"></div>
+        <h3>Visitantes que nunca abriram um link pessoal (${D.sem_nome.length})</h3>
     <p class="nota">Entraram pelo endereço geral, pela busca sem chegar a um convite, ou de um navegador que não guardou nada entre uma visita e outra. Para o site, eles continuam anônimos.</p>
     <div id="anonimos"></div>`;
 
@@ -139,7 +143,7 @@
 
   function aparelhos(lista) {
     return `<div class="aparelhos">` + lista.map((a) => `
-      <div class="aparelho">${icone(a.tela)} ${esc(a.aparelho)}<small>tela ${esc(a.tela)} · ${a.visitas} visita(s) · ${a.de === a.ate ? esc(a.de) : esc(a.de) + " a " + esc(a.ate)}</small>${a.outros_convites && a.outros_convites.length ? `<small class="outros">⚠️ também abriu: ${a.outros_convites.map(esc).join(", ")}</small>` : ""}</div>`).join("") + `</div>`;
+      <div class="aparelho">${icone(a.tela)} ${esc(a.aparelho)}${a.modelo ? `<small class="modelo">provável: ${esc(a.modelo)}</small>` : ""}<small>tela ${esc(a.tela)} · ${a.visitas} visita(s) · ${a.de === a.ate ? esc(a.de) : esc(a.de) + " a " + esc(a.ate)}</small>${a.outros_convites && a.outros_convites.length ? `<small class="outros">⚠️ também abriu: ${a.outros_convites.map(esc).join(", ")}</small>` : ""}</div>`).join("") + `</div>`;
   }
 
   function desenhar() {
@@ -173,6 +177,12 @@
       </div>`;
     }).join("") : `<div class="cartao vazio">Nenhum convite com esse filtro.</div>`;
   }
+
+  $("telas").innerHTML = (D.telas_iphone || []).map((t) => `<div class="cartao">
+      <div class="topo"><h2>📱 ${t.largura} px · ${esc(t.modelo)}</h2><span class="chip ok">${t.aparelhos} aparelho(s)</span></div>
+      <div class="pessoas">alturas vistas: ${t.alturas.map((h) => h + " px").join(", ")} (muda com a barra do navegador ou do WhatsApp)</div>
+      <div class="passos">${t.convites.length ? t.convites.map(([c, n]) => `<span class="chip meio" style="margin:2px 4px 2px 0;font-weight:500">${esc(c)}${n > 1 ? ` ×${n}` : ""}</span>`).join("") : ""}${t.sem_convite ? `<span class="nota"> + ${t.sem_convite} sem convite (anônimos)</span>` : ""}</div>
+    </div>`).join("");
 
   $("anonimos").innerHTML = D.sem_nome.map((a, i) => `<div class="cartao">
       ${aparelhos(a.aparelhos)}

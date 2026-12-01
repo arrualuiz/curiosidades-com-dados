@@ -14,6 +14,7 @@
 - **Sobram 10 convites sem resposta:** 6 abriram o link e não responderam, e 4 nunca abriram.
 - **A lista de presentes é muito vista e pouco aberta:** 89 visitas viram a lista, 18 abriram algum presente.
 - **As pessoas entram no almoço e no começo da noite** (das 9h às 14h e das 18h às 20h), e o pico foi um domingo, 08/11.
+- **No iPhone, a largura da tela entrega o modelo provável.** O mais comum entre os convidados é o iPhone 12/13/14 (17 visitantes), e 18 usam um Pro Max ou Plus. Quem mais volta ao site é o Android (61%), mas isso pode ser o navegador do WhatsApp no iPhone apagando o código a cada visita. Na página pública, grupo de aparelho com menos de 3 pessoas vira "outros".
 - **81% dos visitantes ficaram ligados a um nome**, pelo link pessoal do convite. E vale para trás: 11% dos cliques dessas pessoas aconteceram antes de elas abrirem o link, e já têm dono na planilha. É o que acontece quando você faz login num site.
 
 ## De onde vêm os dados

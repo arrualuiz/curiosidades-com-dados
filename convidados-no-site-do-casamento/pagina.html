@@ -186,6 +186,15 @@
   </div>
   <p id="onde-texto"></p>
 
+  <h3>Os aparelhos mais recorrentes</h3>
+  <p>No iPhone, a largura da tela em pé praticamente entrega o modelo: cada família de iPhone tem a sua. Juntei os visitantes por modelo provável (no Android e no computador, a largura não diz o modelo, então ficam num grupo só). Grupo com menos de 3 pessoas vai para "outros", para ninguém ser reconhecido pelo aparelho.</p>
+  <div class="cartao">
+    <div class="hb" id="g-recorrentes"></div>
+    <div class="tabela-larga" style="margin-top:14px"><div id="t-recorrentes-completa"></div></div>
+    <details><summary>Ver como tabela (só visitas)</summary><div id="t-recorrentes"></div></details>
+  </div>
+  <p id="recorrentes-texto"></p>
+
   <h2>O que as pessoas clicam</h2>
   <div class="cartao">
     <div class="hb" id="g-cliques"></div>
@@ -214,6 +223,7 @@
     <li><b>Visitante não é pessoa.</b> O código fica no navegador: a mesma pessoa no celular e no computador conta duas vezes, e quem limpa os dados do navegador vira um visitante novo.</li>
     <li><b>Navegador de dentro do app</b> (WhatsApp, Instagram) às vezes não guarda nada entre uma visita e outra, o que também infla o número de visitantes.</li>
     <li><b>A separação da equipe é por regra</b>, não por certeza. Se um dos noivos trocou de celular depois de 05/11, ele entrou como convidado.</li>
+    <li><b>O modelo do iPhone é provável, não certo:</b> sai da largura da página com o celular em pé. Quem liga o "Zoom de tela" nos Ajustes aparece como um modelo menor.</li>
     <li><b>"Sem origem"</b> é o navegador não contando de onde veio. Os convites foram mandados por WhatsApp, então é quase certo que a maior parte veio de lá, mas o dado não diz.</li>
     <li><b>Privacidade:</b> a planilha tem nome, WhatsApp, e-mail e recado dos convidados. Ela fica fora do git, e esta página só mostra números somados. Botões cujo texto tem nome de alguém (o convite mostra o nome da família) foram tirados da lista de cliques.</li>
   </ul>
@@ -338,6 +348,17 @@
   const cel = (D.telas.find((t) => t.tela.startsWith("celular")) || { visitantes: 0 }).visitantes;
   const iph = D.sistemas.find((s) => s.sistema === "iPhone") || { visitantes: 0 };
   $("onde-texto").innerHTML = `<b>${pct(cel, R.visitantes)}% dos convidados entraram pelo celular</b>, e ${pct(iph.visitantes, R.visitantes)}% por iPhone. O site foi feito pensando no celular primeiro, e esse é o motivo. A maior parte das visitas chega "sem origem": o navegador de dentro do WhatsApp não conta de onde a pessoa veio. As que vêm do Google são, quase sempre, o app do Google ou do Gmail abrindo o link.`;
+
+  // Recorrentes
+  hb("g-recorrentes", D.recorrentes, "grupo", "visitas", "visitas");
+  $("t-recorrentes-completa").innerHTML = `<table><thead><tr><th>Aparelho</th><th class="n">Visitantes</th><th class="n">Visitas</th><th class="n">Visitas por visitante</th><th class="n">Voltaram</th></tr></thead><tbody>` +
+    D.recorrentes.map((r) => `<tr><td>${esc(r.grupo)}</td><td class="n">${r.visitantes}</td><td class="n">${r.visitas}</td><td class="n">${nf(r.visitas_por_visitante, 1)}</td><td class="n">${r.voltaram}%</td></tr>`).join("") + `</tbody></table>`;
+  const iphones = D.recorrentes.filter((r) => r.grupo.startsWith("iPhone"));
+  const maiorIphone = [...iphones].sort((a, b) => b.visitantes - a.visitantes)[0];
+  const grandes = iphones.filter((r) => /Pro Max|Plus/.test(r.grupo) && !/XR/.test(r.grupo)).reduce((s, r) => s + r.visitantes, 0);
+  const and = D.recorrentes.find((r) => r.grupo === "celular Android");
+  $("recorrentes-texto").innerHTML = `O modelo mais comum é <b>${esc(maiorIphone.grupo)}</b> (${maiorIphone.visitantes} visitantes), e ${grandes} convidados usam um iPhone grande (Plus ou Pro Max).` +
+    (and ? ` Quem mais volta é o <b>Android</b>: ${and.voltaram}% voltaram, ${nf(and.visitas_por_visitante, 1)} visitas por pessoa. Mas cuidado: isso pode ser medição, não comportamento. O navegador de dentro do WhatsApp no iPhone às vezes apaga o que o site guardou, e a mesma pessoa volta como "visitante novo", o que faz o iPhone parecer voltar menos.` : "");
 
   // Cliques
   hb("g-cliques", D.cliques, "botao", "cliques", "cliques");
