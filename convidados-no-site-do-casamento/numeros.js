@@ -161,19 +161,46 @@ window.DADOS = {
     "minutos": 1.3,
     "meu": false,
     "quem": "convite de 2 pessoas",
-    "onda": "onda de domingo"
+    "onda": "onda de domingo",
+    "abriu_min": 1.3,
+    "respondeu_min": 91.2,
+    "aparelhos": 2,
+    "visitas": 4,
+    "sistema": "iPhone",
+    "navegador": "Safari",
+    "tela": "414x750",
+    "celular": true,
+    "modelo": "iPhone XR, 11, XS Max, 11 Pro Max ou Plus antigo"
    },
    {
     "minutos": 1.8,
     "meu": false,
     "quem": "convite de 2 pessoas",
-    "onda": "onda de domingo"
+    "onda": "onda de domingo",
+    "abriu_min": 1.8,
+    "respondeu_min": 7547.0,
+    "aparelhos": 3,
+    "visitas": 6,
+    "sistema": "iPhone",
+    "navegador": "Safari",
+    "tela": "390x699",
+    "celular": true,
+    "modelo": "iPhone 12, 13, 14 ou 16e"
    },
    {
     "minutos": 3.1,
     "meu": true,
     "quem": "o meu convite",
-    "onda": "onda de domingo"
+    "onda": "onda de domingo",
+    "abriu_min": 3.1,
+    "respondeu_min": 5.1,
+    "aparelhos": 1,
+    "visitas": 4,
+    "sistema": "iPhone",
+    "navegador": "Chrome",
+    "tela": "430x742",
+    "celular": true,
+    "modelo": "iPhone 14 Pro Max, 15 Plus, 15 Pro Max ou 16 Plus"
    }
   ],
   "top3_responder": [
@@ -181,21 +208,94 @@ window.DADOS = {
     "minutos": 5.1,
     "meu": true,
     "quem": "o meu convite",
-    "onda": "onda de domingo"
+    "onda": "onda de domingo",
+    "abriu_min": 3.1,
+    "respondeu_min": 5.1,
+    "aparelhos": 1,
+    "visitas": 4,
+    "sistema": "iPhone",
+    "navegador": "Chrome",
+    "tela": "430x742",
+    "celular": true,
+    "modelo": "iPhone 14 Pro Max, 15 Plus, 15 Pro Max ou 16 Plus"
    },
    {
     "minutos": 7.2,
     "meu": false,
     "quem": "convite de 3 pessoas",
-    "onda": "onda de domingo"
+    "onda": "onda de domingo",
+    "abriu_min": 6.1,
+    "respondeu_min": 7.2,
+    "aparelhos": 1,
+    "visitas": 3,
+    "sistema": "Android",
+    "navegador": "Chrome",
+    "tela": "392x735",
+    "celular": true,
+    "modelo": "celular Android"
    },
    {
     "minutos": 12.1,
     "meu": false,
     "quem": "convite de 2 pessoas",
-    "onda": "onda de domingo"
+    "onda": "onda de domingo",
+    "abriu_min": 10.4,
+    "respondeu_min": 12.1,
+    "aparelhos": 1,
+    "visitas": 13,
+    "sistema": "Android",
+    "navegador": "Chrome",
+    "tela": "411x753",
+    "celular": true,
+    "modelo": "celular Android"
    }
   ],
+  "celulares_top10": {
+   "sistemas": [
+    {
+     "sistema": "iPhone",
+     "convites": 5
+    },
+    {
+     "sistema": "Android",
+     "convites": 5
+    }
+   ],
+   "modelos": [
+    {
+     "modelo": "celular Android",
+     "convites": 5
+    },
+    {
+     "modelo": "iPhone XR, 11, XS Max, 11 Pro Max ou Plus antigo",
+     "convites": 2
+    },
+    {
+     "modelo": "iPhone 12, 13, 14 ou 16e",
+     "convites": 1
+    },
+    {
+     "modelo": "iPhone 14 Pro Max, 15 Plus, 15 Pro Max ou 16 Plus",
+     "convites": 1
+    },
+    {
+     "modelo": "iPhone 16 Pro Max ou 17 Pro Max",
+     "convites": 1
+    }
+   ],
+   "navegadores": [
+    {
+     "navegador": "Chrome",
+     "convites": 7
+    },
+    {
+     "navegador": "Safari",
+     "convites": 3
+    }
+   ],
+   "no_celular": 10,
+   "total": 10
+  },
   "abertos_sem_envio_visto": 3
  },
  "funil_rsvp": [

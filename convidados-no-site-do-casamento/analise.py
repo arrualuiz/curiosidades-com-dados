@@ -232,8 +232,8 @@ def meu_convite():
     return arquivo.read_text(encoding="utf-8").strip() if arquivo.exists() else ""
 
 
-def top3(enviados, por_convite, medida):
-    """Os 3 primeiros de um ranking SEM NOMES: só o tamanho do convite e a onda. O meu aparece como 'o meu convite'."""
+def top3(enviados, por_convite, medida, detalhe, quantos=3):
+    """Os primeiros de um ranking SEM NOMES: tamanho do convite, onda, celular e tempos. O meu aparece como 'o meu convite'."""
     meu = meu_convite()
     lista = []
     for cid, (t, p) in enviados.items():
@@ -245,8 +245,9 @@ def top3(enviados, por_convite, medida):
         n = len(ps)
         lista.append({"minutos": round(m, 1), "meu": eh_meu,
                       "quem": "o meu convite" if eh_meu else f"convite de {n} pessoa{'s' if n > 1 else ''}",
-                      "onda": f"onda de {['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'][t.weekday()]}"})
-    return sorted(lista, key=lambda x: x["minutos"])[:3]
+                      "onda": f"onda de {['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'][t.weekday()]}",
+                      **detalhe(cid)})
+    return sorted(lista, key=lambda x: x["minutos"])[:quantos]
 
 
 # ---------- As contas ----------
@@ -386,6 +387,43 @@ def analisar(abas):
     ate_abrir = [(p - t).total_seconds() / 60 for t, p in enviados.values() if p]
     ate_responder = [(primeira_resposta[c] - t).total_seconds() / 60 for c, (t, p) in enviados.items()
                      if c in primeira_resposta and primeira_resposta[c] >= t]
+    def ate_abrir_de(c, t, p):
+        return (p - t).total_seconds() / 60 if p else None
+
+    def ate_responder_de(c, t, p):
+        r = primeira_resposta.get(c)
+        return (r - t).total_seconds() / 60 if r and r >= t else None
+
+    vis_do_cid = defaultdict(set)
+    for e in ev:
+        if str(e.get("convite_id") or "") in por_convite:
+            vis_do_cid[str(e["convite_id"])].add(e["visitante"])
+
+    def detalhe_do_convite(cid):
+        """O celular que abriu primeiro e o movimento do convite, sem nada que diga o nome."""
+        t, p = enviados[cid]
+        vs = vis_do_cid.get(cid, set())
+        primeiro = next((e for e in ev if str(e.get("convite_id") or "") == cid), None)
+        info = {"abriu_min": round(ate_abrir_de(cid, t, p), 1) if p else None,
+                "respondeu_min": round(ate_responder_de(cid, t, p), 1) if ate_responder_de(cid, t, p) is not None else None,
+                "aparelhos": len(vs), "visitas": len({e["sessao"] for v in vs for e in visitantes[v]})}
+        if primeiro:
+            w, h = tela_em_pe(visitantes[primeiro["visitante"]])
+            sistema, _, navegador = str(primeiro["aparelho"]).partition(" · ")
+            info.update({"sistema": sistema, "navegador": navegador, "tela": f"{w}x{h}",
+                         "celular": w <= 600, "modelo": modelo(primeiro["aparelho"], w) or
+                         ("celular Android" if sistema == "Android" else f"computador {sistema}")})
+        return info
+
+    top10 = top3(enviados, por_convite, ate_abrir_de, detalhe_do_convite, quantos=10)
+    celulares_top10 = {
+        "sistemas": [{"sistema": k, "convites": n} for k, n in Counter(x.get("sistema", "?") for x in top10).most_common()],
+        "modelos": [{"modelo": k, "convites": n} for k, n in Counter(x.get("modelo", "?") for x in top10).most_common()],
+        "navegadores": [{"navegador": k, "convites": n} for k, n in Counter(x.get("navegador", "?") for x in top10).most_common()],
+        "no_celular": sum(1 for x in top10 if x.get("celular")),
+        "total": len(top10),
+    }
+
     envio = {
         "convites_com_envio": len(enviados),
         "ondas": ondas([t for t, _ in enviados.values()]),
@@ -394,9 +432,9 @@ def analisar(abas):
         "responder_mediana_min": mediana(ate_responder),
         "responder_faixas": por_faixa(ate_responder),
         "nao_abriram": sum(1 for t, p in enviados.values() if not p),
-        "top3_abrir": top3(enviados, por_convite, lambda c, t, p: (p - t).total_seconds() / 60 if p else None),
-        "top3_responder": top3(enviados, por_convite, lambda c, t, p: (primeira_resposta[c] - t).total_seconds() / 60
-                               if c in primeira_resposta and primeira_resposta[c] >= t else None),
+        "top3_abrir": top3(enviados, por_convite, ate_abrir_de, detalhe_do_convite),
+        "top3_responder": top3(enviados, por_convite, ate_responder_de, detalhe_do_convite),
+        "celulares_top10": celulares_top10,
         "abertos_sem_envio_visto": len(abertos - set(enviados)),
     }
 

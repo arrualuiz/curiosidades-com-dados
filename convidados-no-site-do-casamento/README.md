@@ -4,7 +4,7 @@
 
 **A página com tudo, em gráficos:** [`pagina.html`](pagina.html) (abre direto no navegador). Os números em texto: [`resumo.md`](resumo.md).
 
-**Análises específicas:** o botão "🏆 análises específicas", embaixo do claro/escuro da `pagina.html`, mostra os 3 primeiros dos rankings de quem abriu e de quem respondeu mais rápido depois do envio. Sem nomes: cada convite aparece pelo tamanho e pela onda de envio, e o meu aparece como "o meu convite" (o nome dele fica em `dados/meu-convite.txt`, fora do git).
+**Análises específicas:** o botão "🏆 análises específicas", embaixo do claro/escuro da `pagina.html`, mostra os 3 primeiros dos rankings de quem abriu e de quem respondeu mais rápido depois do envio, com o celular de cada um (modelo provável, navegador e tela), e os celulares dos 10 mais rápidos: metade é Android, sendo que no total só 21% dos convidados usam Android. Sem nomes: cada convite aparece pelo tamanho e pela onda de envio, e o meu aparece como "o meu convite" (o nome dele fica em `dados/meu-convite.txt`, fora do git).
 
 **Convite a convite:** [`por-convite.html`](por-convite.html) mostra, para cada convite, os aparelhos, as visitas, a linha do tempo de cada visita (inclusive as de antes de a pessoa abrir o link pessoal) e quem abriu e não respondeu. Ela tem nomes, então só funciona no meu PC: lê o `dados/por-convite.js`, que o script grava junto e que fica fora do git. Aqui no GitHub ela aparece vazia.
 
