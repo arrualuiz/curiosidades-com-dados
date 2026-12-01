@@ -226,6 +226,29 @@ def ondas(momentos, intervalo_min=60):
              "ate": b[-1].strftime("%H:%M"), "convites": len(b)} for b in blocos]
 
 
+def meu_convite():
+    """O nome do meu convite fica em dados/meu-convite.txt (fora do git), para ele não aparecer no código."""
+    arquivo = PASTA / "dados" / "meu-convite.txt"
+    return arquivo.read_text(encoding="utf-8").strip() if arquivo.exists() else ""
+
+
+def top3(enviados, por_convite, medida):
+    """Os 3 primeiros de um ranking SEM NOMES: só o tamanho do convite e a onda. O meu aparece como 'o meu convite'."""
+    meu = meu_convite()
+    lista = []
+    for cid, (t, p) in enviados.items():
+        m = medida(cid, t, p)
+        if m is None:
+            continue
+        ps = por_convite[cid]
+        eh_meu = bool(meu) and str(ps[0].get("convite_nome") or "").strip() == meu
+        n = len(ps)
+        lista.append({"minutos": round(m, 1), "meu": eh_meu,
+                      "quem": "o meu convite" if eh_meu else f"convite de {n} pessoa{'s' if n > 1 else ''}",
+                      "onda": f"onda de {['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'][t.weekday()]}"})
+    return sorted(lista, key=lambda x: x["minutos"])[:3]
+
+
 # ---------- As contas ----------
 
 def pct(a, b):
@@ -371,6 +394,9 @@ def analisar(abas):
         "responder_mediana_min": mediana(ate_responder),
         "responder_faixas": por_faixa(ate_responder),
         "nao_abriram": sum(1 for t, p in enviados.values() if not p),
+        "top3_abrir": top3(enviados, por_convite, lambda c, t, p: (p - t).total_seconds() / 60 if p else None),
+        "top3_responder": top3(enviados, por_convite, lambda c, t, p: (primeira_resposta[c] - t).total_seconds() / 60
+                               if c in primeira_resposta and primeira_resposta[c] >= t else None),
         "abertos_sem_envio_visto": len(abertos - set(enviados)),
     }
 

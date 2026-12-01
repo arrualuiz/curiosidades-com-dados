@@ -95,15 +95,40 @@
   summary { cursor: pointer; color: var(--texto-2); font-size: 0.85rem; }
   .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 640px) { .grade2 { grid-template-columns: 1fr; } h1 { font-size: 1.55rem; } }
-  .tema { position: fixed; top: 12px; right: 12px; background: var(--cartao); color: var(--texto); border: 1px solid var(--linha);
+  .cantinho { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin: -16px 0 12px; }
+  .tema { background: var(--cartao); color: var(--texto); border: 1px solid var(--linha);
           border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; }
   footer { margin-top: 56px; color: var(--texto-2); font-size: 0.85rem; }
+  body.especificas #geral { display: none; }
+  body:not(.especificas) #vista-especificas { display: none; }
+  ol.rank { list-style: none; padding: 0; margin: 0; }
+  ol.rank li { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--linha); }
+  ol.rank li:last-child { border-bottom: 0; }
+  ol.rank .pos { font-size: 1.3rem; text-align: center; }
+  ol.rank .quem b { display: block; }
+  ol.rank .quem small { color: var(--texto-2); }
+  ol.rank .val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  ol.rank li.meu { background: var(--destaque); border-radius: 8px; }
 </style>
 </head>
 <body>
-<button class="tema" id="tema" type="button">claro / escuro</button>
+
 <div id="dica"></div>
 <main>
+ <div class="cantinho">
+  <button class="tema" id="tema" type="button">claro / escuro</button>
+  <button class="tema" id="vista" type="button">🏆 análises específicas</button>
+ </div>
+ <section id="vista-especificas">
+  <h1>Análises específicas</h1>
+  <p class="sub">Os 3 primeiros de dois rankings que saíram da análise convite a convite. Sem nomes: esta página é pública, então cada convite aparece só pelo tamanho e pela onda de envio. A versão completa, com os nomes, fica só no meu PC.</p>
+  <div class="grade2">
+    <div class="cartao"><h3 style="margin-top:0">🏃 Abriram mais rápido</h3><p class="nota" style="margin-top:0">Do envio pelos noivos até abrir o link.</p><ol class="rank" id="top-abrir"></ol></div>
+    <div class="cartao"><h3 style="margin-top:0">✅ Responderam mais rápido</h3><p class="nota" style="margin-top:0">Do envio até a resposta gravada pelo site.</p><ol class="rank" id="top-responder"></ol></div>
+  </div>
+  <p class="nota">O envio é estimado: é a última vez que o notebook dos noivos abriu o link antes de o convidado abrir (eles abriam cada link antes de mandar pelo WhatsApp Web).</p>
+ </section>
+ <div id="geral">
   <h1>O que o site do casamento sabe de quem entra nele</h1>
   <p class="sub">Uma análise dos convidados no site de casamento que eu fiz para um casal de amigos. Dados de <span id="periodo"></span>, gerados em <span id="gerado"></span>.</p>
 
@@ -242,6 +267,7 @@
     <li><b>Privacidade:</b> a planilha tem nome, WhatsApp, e-mail e recado dos convidados. Ela fica fora do git, e esta página só mostra números somados. Botões cujo texto tem nome de alguém (o convite mostra o nome da família) foram tirados da lista de cliques.</li>
   </ul>
 
+ </div>
   <footer>Feito por mim com Python (biblioteca padrão) e HTML. O script <code>analise.py</code> lê a planilha baixada e gera o <code>numeros.js</code> que esta página desenha.</footer>
 </main>
 
@@ -350,6 +376,26 @@
   const maior = [...E.ondas].sort((a, b) => b.convites - a.convites)[0];
   const rapidos = E.abrir_faixas[0].convites + E.abrir_faixas[1].convites;
   $("envio-texto").innerHTML = `Deu até para descobrir quando cada convite foi mandado. Os noivos mandaram ${E.convites_com_envio} convites em <b>${E.ondas.length} ondas</b>; a maior foi ${esc(maior.dia)} (${esc(maior.semana)}), das ${esc(maior.de)} às ${esc(maior.ate)}, com ${maior.convites} convites. Do envio até o convidado abrir o link, a mediana é de <b>${hm(E.abrir_mediana_min)}</b>: só ${rapidos} abriram em menos de meia hora. E do envio até responder, <b>${hm(E.responder_mediana_min)}</b>. Ou seja: a pessoa demora pra abrir, mas quando abre, responde na hora (a mediana do link até a resposta é de ${nf(T.mediana_min, 1)} min). ${E.nao_abriram} convites enviados nunca foram abertos.`;
+
+  // Subárea: top 3 sem nomes
+  const medalha = ["🥇", "🥈", "🥉"];
+  const top = (id, lista) => {
+    $(id).innerHTML = lista.map((x, i) => `<li class="${x.meu ? "meu" : ""}"><span class="pos">${medalha[i]}</span>
+      <span class="quem"><b>${esc(x.quem)}${x.meu ? " 🙋" : ""}</b><small>${esc(x.onda)}</small></span><span class="val">${esc(hm(x.minutos))}</span></li>`).join("");
+  };
+  top("top-abrir", E.top3_abrir || []);
+  top("top-responder", E.top3_responder || []);
+  const trocarVista = (especificas) => {
+    document.body.classList.toggle("especificas", especificas);
+    $("vista").textContent = especificas ? "← análise geral" : "🏆 análises específicas";
+    window.scrollTo(0, 0);
+  };
+  $("vista").addEventListener("click", () => {
+    const vai = !document.body.classList.contains("especificas");
+    history.replaceState(null, "", vai ? "#especificas" : "#");
+    trocarVista(vai);
+  });
+  trocarVista(location.hash === "#especificas");
 
   // Caminho
   hb("g-rsvp", D.funil_rsvp, "etapa", "sessoes", "visitas");

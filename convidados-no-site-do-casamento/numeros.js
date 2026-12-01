@@ -156,6 +156,46 @@ window.DADOS = {
    }
   ],
   "nao_abriram": 4,
+  "top3_abrir": [
+   {
+    "minutos": 1.3,
+    "meu": false,
+    "quem": "convite de 2 pessoas",
+    "onda": "onda de domingo"
+   },
+   {
+    "minutos": 1.8,
+    "meu": false,
+    "quem": "convite de 2 pessoas",
+    "onda": "onda de domingo"
+   },
+   {
+    "minutos": 3.1,
+    "meu": true,
+    "quem": "o meu convite",
+    "onda": "onda de domingo"
+   }
+  ],
+  "top3_responder": [
+   {
+    "minutos": 5.1,
+    "meu": true,
+    "quem": "o meu convite",
+    "onda": "onda de domingo"
+   },
+   {
+    "minutos": 7.2,
+    "meu": false,
+    "quem": "convite de 3 pessoas",
+    "onda": "onda de domingo"
+   },
+   {
+    "minutos": 12.1,
+    "meu": false,
+    "quem": "convite de 2 pessoas",
+    "onda": "onda de domingo"
+   }
+  ],
   "abertos_sem_envio_visto": 3
  },
  "funil_rsvp": [
